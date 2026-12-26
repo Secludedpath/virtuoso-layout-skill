@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "OTA-001",
+  "revision": "v001",
+  "title": "五管 OTA",
+  "status": "geometry_verified",
+  "source": {
+    "repository": "mole99/sky130_leo_ip__ota5t",
+    "commit": "7c2cd7a68db53ce5ba928d368c51bcd770df820c",
+    "license": "Apache-2.0",
+    "license_file": "source/LICENSE",
+    "link": "https://github.com/mole99/sky130_leo_ip__ota5t/commit/7c2cd7a68db53ce5ba928d368c51bcd770df820c",
+    "layer_reference": "https://github.com/fossi-foundation/skywater-pdk/blob/e8fc249dc5d0a56a0cac5f04ecf618b2f634e9a7/docs/rules/gds_layers.csv",
+    "additional_links": [
+      {
+        "label": "CACE 版图结果",
+        "url": "https://github.com/mole99/sky130_leo_ip__ota5t/blob/7c2cd7a68db53ce5ba928d368c51bcd770df820c/docs/sky130_leo_ip__ota5t_layout.md"
+      },
+      {
+        "label": "RCX 结果",
+        "url": "https://github.com/mole99/sky130_leo_ip__ota5t/blob/7c2cd7a68db53ce5ba928d368c51bcd770df820c/docs/sky130_leo_ip__ota5t_rcx.md"
+      },
+      {
+        "label": "测试配置",
+        "url": "https://github.com/mole99/sky130_leo_ip__ota5t/blob/7c2cd7a68db53ce5ba928d368c51bcd770df820c/cace/sky130_leo_ip__ota5t.yaml"
+      },
+      {
+        "label": "原理图预览",
+        "url": "https://github.com/mole99/sky130_leo_ip__ota5t/blob/7c2cd7a68db53ce5ba928d368c51bcd770df820c/docs/sky130_leo_ip__ota5t_schematic.svg"
+      }
+    ]
+  },
+  "layout": {
+    "top": "sky130_leo_ip__ota5t",
+    "format": "GDSII",
+    "path": "geometry/sky130_leo_ip__ota5t.gds",
+    "sha256": "c1299abe2938dd27010cc0ae027ee2a91f021c3fd64dbe7a7f1d9adc2c4bfdcb",
+    "layer_map": "sky130",
+    "ports": [
+      "Vp",
+      "Vn",
+      "Vout",
+      "Ib",
+      "VDD",
+      "VSS"
+    ],
+    "span_um": [
+      17.0,
+      32.17
+    ],
+    "metal_layers": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ],
+    "focus_xyxy_um": [
+      -3.77,
+      -4.2,
+      6.36,
+      1.9
+    ]
+  },
+  "verification": {
+    "readback": "KLayout 0.30.14",
+    "upstream_summary": "上游有 CACE 物理检查和 RCX 结果。报告尺寸与当前 GDS 全图外接框不同，尚未建立同一输入的证据。",
+    "local_drc": "not_run",
+    "local_lvs": "not_run",
+    "local_pex": "not_run",
+    "local_simulation": "not_run",
+    "signoff": "unverified"
+  },
+  "files": {
+    "geometry/sky130_leo_ip__ota5t.gds": {
+      "upstream": "gds/sky130_leo_ip__ota5t.gds",
+      "blob": "2bd2ba321a55e4f0edfb9e08e3a6dca57872f8ba",
+      "url": "https://github.com/mole99/sky130_leo_ip__ota5t/blob/7c2cd7a68db53ce5ba928d368c51bcd770df820c/gds/sky130_leo_ip__ota5t.gds",
+      "sha256": "c1299abe2938dd27010cc0ae027ee2a91f021c3fd64dbe7a7f1d9adc2c4bfdcb",
+      "size": 117218
+    },
+    "source/sky130_leo_ip__ota5t.sch": {
+      "upstream": "xschem/sky130_leo_ip__ota5t.sch",
+      "blob": "e926905e228dfeff08abdb1bcae61c9395bd172d",
+      "url": "https://github.com/mole99/sky130_leo_ip__ota5t/blob/7c2cd7a68db53ce5ba928d368c51bcd770df820c/xschem/sky130_leo_ip__ota5t.sch",
+      "sha256": "db320a935ee9e42ef945336e9f759e91a5c9d27524f37d430b097b7cb61a65e5",
+      "size": 5667
+    },
+    "source/sky130_leo_ip__ota5t.sym": {
+      "upstream": "xschem/sky130_leo_ip__ota5t.sym",
+      "blob": "aed13b640199cafd1265e85997f26c373619916e",
+      "url": "https://github.com/mole99/sky130_leo_ip__ota5t/blob/7c2cd7a68db53ce5ba928d368c51bcd770df820c/xschem/sky130_leo_ip__ota5t.sym",
+      "sha256": "6f9b137eeb0e670135f699facff52ad3e5a29d9279daaa24892f876e56d6b5dc",
+      "size": 833
+    },
+    "source/LICENSE": {
+      "upstream": "LICENSE",
+      "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "url": "https://github.com/mole99/sky130_leo_ip__ota5t/blob/7c2cd7a68db53ce5ba928d368c51bcd770df820c/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357
+    },
+    "geometry/summary.json": {
+      "derived_from": "geometry/sky130_leo_ip__ota5t.gds",
+      "sha256": "b0b60361b5dd97de8b88f147a485bdb7feaf3eb3340f5b564581574b7efddb6d",
+      "size": 6706
+    },
+    "preview/detail.svg": {
+      "derived_from": "geometry/sky130_leo_ip__ota5t.gds",
+      "sha256": "920b951f0048eee07c4361cd6560937a61a26d122e9f24529b54b9b67cd4589f",
+      "size": 16680
+    },
+    "preview/devices.svg": {
+      "derived_from": "geometry/sky130_leo_ip__ota5t.gds",
+      "sha256": "abf10eb428ff2e79f0e0f0c466cb464b8673af683d2af016169f3aa48c74bb1c",
+      "size": 28575
+    },
+    "preview/full.svg": {
+      "derived_from": "geometry/sky130_leo_ip__ota5t.gds",
+      "sha256": "32f7495349ba124d95bc8abf72519f3243b7bccc3c44ff2b6f7e274981cdb619",
+      "size": 94727
+    },
+    "preview/routing.svg": {
+      "derived_from": "geometry/sky130_leo_ip__ota5t.gds",
+      "sha256": "bb3952d9fd6c80af30523f3ffa2bd8ae636e5b4323bb276dab974155435056ac",
+      "size": 67226
+    }
+  }
+}

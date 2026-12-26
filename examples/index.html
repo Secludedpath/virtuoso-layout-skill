@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>模拟 IC 版图案例 · 离线图册</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:#f6f8fa;color:#172b3d;font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.65}a{color:#056966;text-decoration:none}a:hover{text-decoration:underline}main{width:min(1232px,93vw);margin:auto}header,.topline,.views,.minor{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #dce4e9;padding:22px 0 18px}h1,h2,h3,p{margin:0}h1{font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:12px}h1 svg{width:34px;height:34px}header span,.cap,footer{font-size:13px;color:#52667b}nav{display:flex;gap:9px;flex-wrap:wrap;margin:23px 0 30px}nav a{border:1px solid #dbe3e8;border-radius:7px;background:white;padding:9px 17px;display:flex;align-items:center;gap:11px;font-size:15px;color:#264257;font-weight:600}small,.micro,dd,.origin{font-family:Consolas,monospace}nav small{color:#597282;font-weight:400}nav a[aria-current=true]{background:#075f5e;color:white;border-color:#075f5e}nav a[aria-current=true] small{color:#a8efe2}nav a:hover{text-decoration:none;border-color:#11847e}h2{font-size:clamp(24px,2.2vw,34px);line-height:1.36;margin:4px 0 6px}.micro{font-weight:600;color:#057370;font-size:14px}.topline{margin-bottom:19px}.topline p{color:#415a6c}.download{flex:none;border:1px solid #a7c6c7;background:#fff;padding:9px 16px;border-radius:7px;font-weight:600;font-size:14px}.grid,.reading{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,29%);gap:22px}.viewer,aside,.body{border:1px solid #dbe3e7;border-radius:12px;overflow:hidden;background:white}.viewer{display:flex;flex-direction:column;background:#0d1b2b;color:white}.views{justify-content:flex-start;padding:12px 16px;background:#14283c;gap:4px}.views button,.zoom{border:0;font:inherit;font-weight:600;font-size:14px;padding:6px 14px;border-radius:6px;color:#cbdaeb;cursor:pointer;background:none}.zoom{margin-left:auto;color:#9ae3d8}.views button:hover{background:#243d55}.views button[aria-pressed=true]{background:#d1f5ed;color:#123b3f}.stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:340px}.art{display:block;width:100%;height:clamp(375px,52vh,560px);object-fit:contain}.cap{font-size:12px;color:#b2c5d5;padding:10px 20px;text-align:center;background:#132539}aside{padding:24px;display:flex;flex-direction:column;font-size:15px}aside h3{font-size:18px;margin-bottom:8px}aside p{color:#3c556a}dl{margin:21px 0 23px;display:grid;grid-template-columns:58px minmax(0,1fr);font-size:14px;row-gap:9px;border-top:1px solid #dae2e8;padding-top:16px}dt{color:#52677a}dd{margin:0;overflow-wrap:anywhere;font-weight:600;text-align:right}.hint{padding:15px 16px;background:#fff6e6;border-left:3px solid #df9436;color:#794615;border-radius:3px}.hint p{color:#664321;font-size:14px;margin-top:6px}.minor{font-weight:600;font-size:14px;padding-top:23px;margin-top:auto}.reading{margin-top:22px;align-items:start}.body{padding:26px 32px;line-height:1.9}.body h3:not(:first-child),.refs h3:not(:first-child){margin-top:26px}.body h3{font-size:20px}.body p,.body ol{margin:10px 0;color:#2e4556}ol{padding-left:24px}li+li{margin-top:10px}.body a{text-decoration:underline;text-underline-offset:3px}.wide{overflow-x:auto;margin:16px 0}table{font-size:14px;border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #dbe3e7}th{background:#eaf2f4;white-space:nowrap}.sourcelinks{display:flex;flex-direction:column;font-size:14px;overflow-wrap:anywhere;gap:8px}.refs p{margin:0 0 12px}.origin{overflow-wrap:anywhere;font-size:13px;color:#536879;border-top:1px solid #e1e6eb;margin-top:22px;padding-top:13px}footer{padding:20px 0 40px;line-height:1.9}
+@media(max-width:900px){.grid,.reading{grid-template-columns:100%}aside,.body{padding:20px}.art{height:52vw;min-height:310px}.stage{min-height:auto}nav{margin:18px 0;gap:6px}nav a{font-size:14px;padding:7px 10px;gap:6px}.views{padding:9px}.views button,.zoom{font-size:13px;padding:6px 9px}header{flex-wrap:wrap;gap:4px}.topline{align-items:flex-start;flex-wrap:wrap}.download{padding:6px 12px}.body{font-size:15px}.cap{padding:9px 7px;font-size:11px}}
+@media(max-width:420px){.views button,.zoom{padding:5px 6px}.views{gap:1px}h1{font-size:18px}.topline p{font-size:14px}header span{font-size:12px}}
+</style></head>
+<body><main><header><h1><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#075f5e"/><path d="M7 22h21M7 13h21" stroke="#a2ecd7" stroke-width="4"/><path d="M12 7v22M23 7v22" stroke="#fff" stroke-width="3"/><path d="M9 10h6v6H9zm11 9h6v6h-6z" fill="#f4bb62"/></svg>模拟 IC 版图案例</h1>
+<span>4 类电路　/　5 份 GDS　·　几何已回读，电气未验收</span></header>
+<nav aria-label="选择案例"><a href="#INV-001" data-id="INV-001"><small>01</small>反相器</a><a href="#CM-001" data-id="CM-001"><small>02</small>电流镜</a><a href="#OTA-001" data-id="OTA-001"><small>03</small>五管 OTA</a><a href="#SA-001" data-id="SA-001"><small>04</small>StrongARM 仅查拓扑</a><a href="#SA-002" data-id="SA-002"><small>05</small>StrongARM 保持级</a></nav><noscript>请启用脚本切换案例，或直接阅读目录中的 README.md。</noscript><article id="case-INV-001" data-base="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/" >
+    <div class="topline"><div><div class="micro">INV-001　/　SKY130　/　v001</div>
+    <h2>CMOS 反相器</h2><p>用一根栅和一条局部互连读懂输入、输出与供电。</p></div>
+    <a class="download" download href="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/geometry/sky130_fd_sc_hd__inv_1.gds">↓　原始 GDS</a></div>
+    <div class="grid">
+    <section class="viewer">
+       <div class="views" role="group" aria-label="版图视图">
+       <button data-mode="full" aria-pressed="true">全图</button><button data-mode="devices" aria-pressed="false">器件层</button><button data-mode="routing" aria-pressed="false">互连层</button><button data-mode="detail" aria-pressed="false">局部</button>
+       <a class="zoom" href="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/preview/full.svg" target="_blank" rel="noopener" aria-label="新窗口查看原图">放大 ↗</a></div>
+       <div class="stage"><img class="art" src="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/preview/full.svg" alt="CMOS 反相器"></div>
+       <div class="cap">按 GDS 原始比例投影　·　圆点标记文字位置，虚线为注释</div>
+    </section>
+    <aside>
+       <h3>先看这里</h3><p>分别点 A 和两处 Y，沿 LI 看输出怎样从上下两排汇到同一条导体。</p>
+       <dl><dt>顶层</dt><dd>sky130_fd_sc_hd__inv_1</dd><dt>外接框</dt><dd>1.76 × 3.2 µm</dd>
+       <dt>金属层</dt><dd>M1</dd><dt>端口</dt><dd>6 个</dd></dl>
+       <div class="hint"><b>迁移前注意</b><p>两处 Y 属于一个逻辑输出。体端文字与供电文字重合，仍须单独核实阱和衬底接入。</p></div>
+       <div class="minor"><a href="#read-INV-001">读图与复核 ↓</a><a href="#files-INV-001">配套文件 ↓</a></div>
+    </aside>
+    </div>
+    <section class="reading" id="read-INV-001"><div class="body"><h3>先沿着 A 走一遍</h3>
+<ol><li><a href="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/source/sky130_fd_sc_hd__inv_1.cdl" target="_blank" rel="noopener noreferrer">CDL</a> 里两管共栅 A，PMOS 用 HVT 型号，NMOS 用常规型号。两管的另一公共端是 Y。先确认模型和四端连接，再读摆位。</li><li><a href="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/preview/devices.svg" target="_blank" rel="noopener noreferrer">器件图</a> 里一根竖直 poly 跨越两块有源区。上方是 N 阱内的 PMOS，下方是 NMOS。栅在中间向左引出，避开右侧输出。</li><li><a href="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/preview/detail.svg" target="_blank" rel="noopener noreferrer">接线局部</a> 里 A 的 LI 文字中心是 (0.445, 1.190)。Y 的两个 LI 文字中心同在 x = 0.905，y 分别为 1.190、1.530。右侧 LI 连成一体。M1 只见顶底两条轨，单元内部没有 M2 走线。</li></ol>
+<h3>读懂两种边界</h3>
+<p><a href="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/source/sky130_fd_sc_hd__inv_1.lef" target="_blank" rel="noopener noreferrer">LEF</a> 的放置尺寸为 1.38 × 2.72 µm，与 81/4 标识框相符，图中用白色虚框表示。计入阱与电源轨后，GDS 全图外接框更大。拼接时先问工艺库采用哪种边界。</p>
+<p><a href="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/source/sky130_fd_sc_hd__inv_1.spice" target="_blank" rel="noopener noreferrer">SPICE</a> 有独立的 VNB 和 VPB。图中 VNB 与 VGND、VPB 与 VPWR 的文字投影各自重合，层和含义不同。本单元没有单独的 tap 绘图，需检查外围 tap 和父级供电。不要从 LEF 的四个可见 pin 推断体端已经接好。</p>
+<h3>迁移练习</h3>
+<p>用目标工艺的真实 PCell 试排共栅和两段独立栅两个方案。比较 A 的栅接入、Y 的寄生负载、两条供电轨的接入及 abutment 规则。目标工艺没有 LI 时，重新规划接触和 M1，不能把 LI 直接当成目标 M1。</p></div>
+    <aside class="refs" id="files-INV-001"><h3>配套文件</h3>
+     <div class="sourcelinks"><a href="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/source/sky130_fd_sc_hd__inv_1.spice" target="_blank" rel="noopener noreferrer">sky130_fd_sc_hd__inv_1.spice</a><a href="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/source/sky130_fd_sc_hd__inv_1.cdl" target="_blank" rel="noopener noreferrer">sky130_fd_sc_hd__inv_1.cdl</a><a href="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/source/sky130_fd_sc_hd__inv_1.lef" target="_blank" rel="noopener noreferrer">sky130_fd_sc_hd__inv_1.lef</a><a href="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/source/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
+       <a href="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/geometry/summary.json" target="_blank" rel="noopener noreferrer">几何数据</a><a href="cases/INV-001_sky130_fd_sc_hd__inv_1/v001/manifest.json" target="_blank" rel="noopener noreferrer">来源与校验值</a></div>
+     <h3>上游证据</h3><p>标准单元发布数据。未附此快照的 DRC、LVS 或寄生提取报告。</p><div class="sourcelinks"><a href="https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/commit/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1" target="_blank" rel="noopener noreferrer">原始提交 ↗</a><a href="https://github.com/fossi-foundation/skywater-pdk/blob/e8fc249dc5d0a56a0cac5f04ecf618b2f634e9a7/docs/rules/gds_layers.csv" target="_blank" rel="noopener noreferrer">工艺层表 ↗</a></div>
+     <div class="origin">google/skywater-pdk-libs-sky130_fd_sc_hd<br>ac7fb61f06e6　·　Apache-2.0</div>
+    </aside>
+    </section>
+    </article>
+<article id="case-CM-001" data-base="cases/CM-001_NMIRROR3/v001/" hidden>
+    <div class="topline"><div><div class="micro">CM-001　/　SKY130　/　v001</div>
+    <h2>NMOS 电流镜</h2><p>对照 1∶1∶2 的器件比例、分指、边缘 dummy 和参考支路。</p></div>
+    <a class="download" download href="cases/CM-001_NMIRROR3/v001/geometry/NMIRROR3.gds">↓　原始 GDS</a></div>
+    <div class="grid">
+    <section class="viewer">
+       <div class="views" role="group" aria-label="版图视图">
+       <button data-mode="full" aria-pressed="true">全图</button><button data-mode="devices" aria-pressed="false">器件层</button><button data-mode="routing" aria-pressed="false">互连层</button><button data-mode="detail" aria-pressed="false">局部</button>
+       <a class="zoom" href="cases/CM-001_NMIRROR3/v001/preview/full.svg" target="_blank" rel="noopener" aria-label="新窗口查看原图">放大 ↗</a></div>
+       <div class="stage"><img class="art" src="cases/CM-001_NMIRROR3/v001/preview/full.svg" alt="NMOS 电流镜"></div>
+       <div class="cap">按 GDS 原始比例投影　·　圆点标记文字位置，虚线为注释</div>
+    </section>
+    <aside>
+       <h3>先看这里</h3><p>切到器件层，读出 D 3 3 1 1 2 2 3 3 D。比较三组栅指的几何中心。</p>
+       <dl><dt>顶层</dt><dd>NMIRROR3</dd><dt>外接框</dt><dd>12.74 × 5.35 µm</dd>
+       <dt>金属层</dt><dd>M1 · M2</dd><dt>端口</dt><dd>4 个</dd></dl>
+       <div class="hint"><b>迁移前注意</b><p>XM3 分置两端。XM1 和 XM2 的中心相差 1.56 µm，不能把三组都叫作共质心。</p></div>
+       <div class="minor"><a href="#read-CM-001">读图与复核 ↓</a><a href="#files-CM-001">配套文件 ↓</a></div>
+    </aside>
+    </div>
+    <section class="reading" id="read-CM-001"><div class="body"><h3>从原始电路到十根栅</h3>
+<p><a href="cases/CM-001_NMIRROR3/v001/source/mirror3.cdl" target="_blank" rel="noopener noreferrer">设计 CDL</a> 中 XM1 栅漏同接 IREF，XM2、XM3 分别输出 OUT1、OUT2。三支共栅，源和体均接 VSS。三支 W 分别为 4、4、8 µm，L 均为 0.5 µm，按 2、2、4 指拆分。比例指几何设计目标，实际电流还取决于偏置、输出电压和失配。</p>
+<p><a href="cases/CM-001_NMIRROR3/v001/preview/devices.svg" target="_blank" rel="noopener noreferrer">器件图</a> 中 D 表示 dummy，数字对应上游排列记录中的 XM 编号。最外两指在 <a href="cases/CM-001_NMIRROR3/v001/source/NMIRROR3_lvs.cdl" target="_blank" rel="noopener noreferrer">LVS 参考 CDL</a> 中四端接 VSS。原始 CDL 只有三个功能管，若忽略额外器件，会得到错误的比对预期。</p>
+<div class="wide"><table><tr><th>分组</th><th>GDS 中各栅中心 x，单位 µm</th><th>均值 x</th></tr><tr><td>XM1 · 参考</td><td>2.855、3.635</td><td>3.245</td></tr><tr><td>XM2 · 1 倍输出</td><td>4.415、5.195</td><td>4.805</td></tr><tr><td>XM3 · 2 倍输出</td><td>1.295、2.075、5.975、6.755</td><td>4.025</td></tr></table></div>
+<p>数字分组取自上游生成记录，坐标来自 poly 与有源区交叠。XM3 的中心与八根有效栅的总中心重合。XM1 与 XM2 分居两侧，对线性梯度仍有风险。高精度项目要比较等单元交叉排列或更细拆分，核算代价。</p>
+<h3>先定引脚，再比较回流</h3>
+<p><a href="cases/CM-001_NMIRROR3/v001/preview/routing.svg" target="_blank" rel="noopener noreferrer">布线图</a> 左侧 IREF、OUT1 和 OUT2 都在 M2，VSS 在 M1。看 IREF 的栅漏汇接、两支输出长度、源端到回流轨的路径以及接触孔数量。GDS 有 19 个 V1 原始孔图形，生成器摘要的 8 是路由统计量。两个口径不能混用。</p>
+<h3>如何核对证据</h3>
+<p>对照 <a href="cases/CM-001_NMIRROR3/v001/source/NMIRROR3_lvs.spice" target="_blank" rel="noopener noreferrer">Magic 提取网表</a> 的十个单指实例和 <a href="cases/CM-001_NMIRROR3/v001/evidence/NMIRROR3_lvs.rpt" target="_blank" rel="noopener noreferrer">Netgen 报告</a> 中合并后的 4 对 4。Netgen 记录了 primitive placeholder / black box 警告，须连同器件映射复核。没有用静态图推算电流误差。只做两管镜时先保留参考和一支输出的关系，按目标 PDK 重排，不能直接切掉两端。</p></div>
+    <aside class="refs" id="files-CM-001"><h3>配套文件</h3>
+     <div class="sourcelinks"><a href="cases/CM-001_NMIRROR3/v001/source/mirror3.cdl" target="_blank" rel="noopener noreferrer">mirror3.cdl</a><a href="cases/CM-001_NMIRROR3/v001/source/NMIRROR3_lvs.cdl" target="_blank" rel="noopener noreferrer">NMIRROR3_lvs.cdl</a><a href="cases/CM-001_NMIRROR3/v001/source/NMIRROR3_lvs.spice" target="_blank" rel="noopener noreferrer">NMIRROR3_lvs.spice</a><a href="cases/CM-001_NMIRROR3/v001/evidence/NMIRROR3_lvs.rpt" target="_blank" rel="noopener noreferrer">NMIRROR3_lvs.rpt</a><a href="cases/CM-001_NMIRROR3/v001/source/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a><a href="cases/CM-001_NMIRROR3/v001/source/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
+       <a href="cases/CM-001_NMIRROR3/v001/geometry/summary.json" target="_blank" rel="noopener noreferrer">几何数据</a><a href="cases/CM-001_NMIRROR3/v001/manifest.json" target="_blank" rel="noopener noreferrer">来源与校验值</a></div>
+     <h3>上游证据</h3><p>上游 Magic 报告 0 项，Netgen 报告唯一匹配。比对参考含两只 dummy，报告也列出器件占位提示。</p><div class="sourcelinks"><a href="https://github.com/naveenrnq/inside-silicon-analog-layout/blob/da491d05f13d38f0354a5159cfef712bd63fc389/flows/02_current_mirror.py" target="_blank" rel="noopener noreferrer">版图生成器 ↗</a><a href="https://github.com/naveenrnq/inside-silicon-analog-layout/blob/da491d05f13d38f0354a5159cfef712bd63fc389/flows/out/02_current_mirror/results.json" target="_blank" rel="noopener noreferrer">排列与验证摘要 ↗</a><a href="https://github.com/naveenrnq/inside-silicon-analog-layout/blob/da491d05f13d38f0354a5159cfef712bd63fc389/flows/out/02_current_mirror/NMIRROR3_drc.log" target="_blank" rel="noopener noreferrer">Magic DRC 日志 ↗</a><a href="https://github.com/naveenrnq/inside-silicon-analog-layout/commit/da491d05f13d38f0354a5159cfef712bd63fc389" target="_blank" rel="noopener noreferrer">原始提交 ↗</a><a href="https://github.com/fossi-foundation/skywater-pdk/blob/e8fc249dc5d0a56a0cac5f04ecf618b2f634e9a7/docs/rules/gds_layers.csv" target="_blank" rel="noopener noreferrer">工艺层表 ↗</a></div>
+     <div class="origin">naveenrnq/inside-silicon-analog-layout<br>da491d05f13d　·　Apache-2.0</div>
+    </aside>
+    </section>
+    </article>
+<article id="case-OTA-001" data-base="cases/OTA-001_sky130_leo_ip__ota5t/v001/" hidden>
+    <div class="topline"><div><div class="micro">OTA-001　/　SKY130　/　v001</div>
+    <h2>五管 OTA</h2><p>分开看输入对、镜像负载、尾管和额外偏置器件。</p></div>
+    <a class="download" download href="cases/OTA-001_sky130_leo_ip__ota5t/v001/geometry/sky130_leo_ip__ota5t.gds">↓　原始 GDS</a></div>
+    <div class="grid">
+    <section class="viewer">
+       <div class="views" role="group" aria-label="版图视图">
+       <button data-mode="full" aria-pressed="true">全图</button><button data-mode="devices" aria-pressed="false">器件层</button><button data-mode="routing" aria-pressed="false">互连层</button><button data-mode="detail" aria-pressed="false">局部</button>
+       <a class="zoom" href="cases/OTA-001_sky130_leo_ip__ota5t/v001/preview/full.svg" target="_blank" rel="noopener" aria-label="新窗口查看原图">放大 ↗</a></div>
+       <div class="stage"><img class="art" src="cases/OTA-001_sky130_leo_ip__ota5t/v001/preview/full.svg" alt="五管 OTA"></div>
+       <div class="cap">按 GDS 原始比例投影　·　圆点标记文字位置，虚线为注释</div>
+    </section>
+    <aside>
+       <h3>先看这里</h3><p>在中部找到 Vp 和 Vn 的 M3 引出。比较最后几微米内的转接和邻近导体。</p>
+       <dl><dt>顶层</dt><dd>sky130_leo_ip__ota5t</dd><dt>外接框</dt><dd>17 × 32.17 µm</dd>
+       <dt>金属层</dt><dd>M1 · M2 · M3 · M4</dd><dt>端口</dt><dd>6 个</dd></dl>
+       <div class="hint"><b>迁移前注意</b><p>五管指放大核心。原理图还有 M6 偏置管和 M7–M9 三只辅助管，合计九个 MOS 实例。</p></div>
+       <div class="minor"><a href="#read-OTA-001">读图与复核 ↓</a><a href="#files-OTA-001">配套文件 ↓</a></div>
+    </aside>
+    </div>
+    <section class="reading" id="read-OTA-001"><div class="body"><h3>五管核心与实际交付电路</h3>
+<p>打开 <a href="cases/OTA-001_sky130_leo_ip__ota5t/v001/source/sky130_leo_ip__ota5t.sch" target="_blank" rel="noopener noreferrer">Xschem 原理图</a> 和 <a href="cases/OTA-001_sky130_leo_ip__ota5t/v001/source/sky130_leo_ip__ota5t.sym" target="_blank" rel="noopener noreferrer">符号</a>。M4、M3 的栅分别接 Vp、Vn。M2 栅漏短接，与 M1 组成 PMOS 镜像负载。M5 为尾管，Vout 在 M1 与 M3 的公共节点。本页器件编号 M1、M2 与图例中的金属层名须按上下文区分。</p>
+<p>偏置输入是电流 Ib。M6 二极管连接并驱动 M5。M7、M8、M9 的栅分别绑电源或地，但漏端仍连 Vout 或公共源节点 node。器件关断仍可引入寄生。原理图有 9 个实例，版图中观察到 24 处有源区与栅交叠，两者计数单位不同。</p>
+<h3>按原坐标读四排</h3>
+<div class="wide"><table><tr><th>区域</th><th>有源区 y 范围，单位 µm</th><th>检查重点</th></tr><tr><td>上排</td><td>12.60 到 13.60</td><td>PMOS 镜像的栅漏汇接与右侧 Vout 引出</td></tr><tr><td>中间两排</td><td>1.10 到 6.10、−8.60 到 −3.60</td><td>输入对的方向、共源节点、护环距离和两端的邻近导体</td></tr><tr><td>底排</td><td>−15.92 到 −14.92</td><td>Ib、尾部偏置和 VSS 回流</td></tr></table></div>
+<p>层级里有三组 guard_ring_gen 实例。<a href="cases/OTA-001_sky130_leo_ip__ota5t/v001/preview/detail.svg" target="_blank" rel="noopener noreferrer">局部图</a> 直接比较 Vp、Vn 的 M3 着陆点与过孔，尤其检查两侧最后 2–5 µm。Vp、Vn、Ib、Vout 文字位于 M3，VDD、VSS 位于 M4。M4 还存在内部图形，不能仅凭电源文字就把所有 M4 判成供电。目标设计应先排出低层方案，每项升层单独给出端口、阻抗或耦合依据。</p>
+<h3>报告的适用范围</h3>
+<p>上游 CACE 表列举 Magic、KLayout、Netgen 的通过结果，另有 RCX 增益、带宽和相位裕量。表中面积工具给出 11.260 × 18.350 µm，本次 GDS 的全图外接框是 17.000 × 32.170 µm。另有两个空几何单元定义 nfet$4 和 vias_gen$22。两者未贡献图形，保留原文件，不能按名称推断缺失器件。缺少一致的边界定义及输入哈希，只将报告作为验证方法参考。迁移后分别量化输入失配、输出负载、尾节点耦合及偏置源有限阻抗，再用目标负载做后仿。</p></div>
+    <aside class="refs" id="files-OTA-001"><h3>配套文件</h3>
+     <div class="sourcelinks"><a href="cases/OTA-001_sky130_leo_ip__ota5t/v001/source/sky130_leo_ip__ota5t.sch" target="_blank" rel="noopener noreferrer">sky130_leo_ip__ota5t.sch</a><a href="cases/OTA-001_sky130_leo_ip__ota5t/v001/source/sky130_leo_ip__ota5t.sym" target="_blank" rel="noopener noreferrer">sky130_leo_ip__ota5t.sym</a><a href="cases/OTA-001_sky130_leo_ip__ota5t/v001/source/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
+       <a href="cases/OTA-001_sky130_leo_ip__ota5t/v001/geometry/summary.json" target="_blank" rel="noopener noreferrer">几何数据</a><a href="cases/OTA-001_sky130_leo_ip__ota5t/v001/manifest.json" target="_blank" rel="noopener noreferrer">来源与校验值</a></div>
+     <h3>上游证据</h3><p>上游有 CACE 物理检查和 RCX 结果。报告尺寸与当前 GDS 全图外接框不同，尚未建立同一输入的证据。</p><div class="sourcelinks"><a href="https://github.com/mole99/sky130_leo_ip__ota5t/blob/7c2cd7a68db53ce5ba928d368c51bcd770df820c/docs/sky130_leo_ip__ota5t_layout.md" target="_blank" rel="noopener noreferrer">CACE 版图结果 ↗</a><a href="https://github.com/mole99/sky130_leo_ip__ota5t/blob/7c2cd7a68db53ce5ba928d368c51bcd770df820c/docs/sky130_leo_ip__ota5t_rcx.md" target="_blank" rel="noopener noreferrer">RCX 结果 ↗</a><a href="https://github.com/mole99/sky130_leo_ip__ota5t/blob/7c2cd7a68db53ce5ba928d368c51bcd770df820c/cace/sky130_leo_ip__ota5t.yaml" target="_blank" rel="noopener noreferrer">测试配置 ↗</a><a href="https://github.com/mole99/sky130_leo_ip__ota5t/blob/7c2cd7a68db53ce5ba928d368c51bcd770df820c/docs/sky130_leo_ip__ota5t_schematic.svg" target="_blank" rel="noopener noreferrer">原理图预览 ↗</a><a href="https://github.com/mole99/sky130_leo_ip__ota5t/commit/7c2cd7a68db53ce5ba928d368c51bcd770df820c" target="_blank" rel="noopener noreferrer">原始提交 ↗</a><a href="https://github.com/fossi-foundation/skywater-pdk/blob/e8fc249dc5d0a56a0cac5f04ecf618b2f634e9a7/docs/rules/gds_layers.csv" target="_blank" rel="noopener noreferrer">工艺层表 ↗</a></div>
+     <div class="origin">mole99/sky130_leo_ip__ota5t<br>7c2cd7a68db5　·　Apache-2.0</div>
+    </aside>
+    </section>
+    </article>
+<article id="case-SA-001" data-base="cases/SA-001_strongarm/v001/" hidden>
+    <div class="topline"><div><div class="micro">SA-001　/　GF180MCU-D　/　v001</div>
+    <h2>StrongARM 独立核心 · 仅查拓扑</h2><p>用来核对 11 管连接和工作相位。请勿模仿这张图的摆位、走线和用层。</p></div>
+    <a class="download" download href="cases/SA-001_strongarm/v001/geometry/strongarm_LVS_CLEAN_2026-07-10_10h44m1783694640.gds">↓　原始 GDS</a></div>
+    <div class="grid">
+    <section class="viewer">
+       <div class="views" role="group" aria-label="版图视图">
+       <button data-mode="full" aria-pressed="true">全图</button><button data-mode="devices" aria-pressed="false">器件层</button><button data-mode="routing" aria-pressed="false">互连层</button><button data-mode="detail" aria-pressed="false">局部</button>
+       <a class="zoom" href="cases/SA-001_strongarm/v001/preview/full.svg" target="_blank" rel="noopener" aria-label="新窗口查看原图">放大 ↗</a></div>
+       <div class="stage"><img class="art" src="cases/SA-001_strongarm/v001/preview/full.svg" alt="StrongARM 独立核心"></div>
+       <div class="cap">按 GDS 原始比例投影　·　圆点标记文字位置，虚线为注释</div>
+    </section>
+    <aside>
+       <h3>先看这里</h3><p>从底部尾开关向上走，依次找到输入对、再生对与四只预充电管。观察 CK 的长路径。</p>
+       <dl><dt>顶层</dt><dd>strongarm</dd><dt>外接框</dt><dd>83.25 × 49.63 µm</dd>
+       <dt>金属层</dt><dd>M1 · M2</dd><dt>端口</dt><dd>7 个</dd></dl>
+       <div class="hint"><b>迁移前注意</b><p>这是上游明确对应器件级提取的快照。DRC 修复另存为不同 GDS，两份结果不能合并。</p></div>
+       <div class="minor"><a href="#read-SA-001">读图与复核 ↓</a><a href="#files-SA-001">配套文件 ↓</a></div>
+    </aside>
+    </div>
+    <section class="reading" id="read-SA-001"><div class="body"><h3>先辨认哪份文件可用</h3>
+<p>本例选择上游工作记录中 2026-07-19 重新提取时点名的 GDS，并保留完整文件名。原仓库另有 DRC 修复快照和曾经短接 VOUT2、VSS 的旧提取结果。这里只配 <a href="cases/SA-001_strongarm/v001/source/strongarm_extracted_clean.spice" target="_blank" rel="noopener noreferrer">指定快照的器件网表</a>。文件名中的 CLEAN 描述上游用途，不能替代当前签核。</p>
+<h3>用电路相位读图</h3>
+<p>对照 <a href="cases/SA-001_strongarm/v001/source/strongarm.sch" target="_blank" rel="noopener noreferrer">Xschem</a> 和 <a href="cases/SA-001_strongarm/v001/source/strongarm.spice" target="_blank" rel="noopener noreferrer">原理图 SPICE</a> 的编号。提取网表重编号，按端口和模型核对。</p>
+<ol><li>CK 为低时，M3–M6 预充输出 VOUT1、VOUT2 以及内部节点 net3、net1。M11 关断。图上方的 PMOS 有两只参与再生，不能把整排都算作预充开关。</li><li>CK 为高时，M11 导通。M10 接 VIN1，M8 接 VIN2，两者共用 net2。沿<a href="cases/SA-001_strongarm/v001/preview/detail.svg" target="_blank" rel="noopener noreferrer">输入与再生局部</a>检查差分放电支路。</li><li>M1、M9 与 M2、M7 形成交叉正反馈。两路动态输出直接引出，外部缓冲及负载会改变判决速度和回踢。比较完整锁存输出时另看 SA-002。</li></ol>
+<h3>哪些地方要重做</h3>
+<p>GF180MCU-D 这份图只用 M1、M2。VIN1、VIN2 的 M1 标注 y 分别为 −6.03、−5.75 µm，底部尾开关和上部器件没有全部落在理想镜像位置。CK 从左边沿外侧长距离绕行。这里用它训练找对端点和分辨相位，避免将松散摆位与绕线直接作为美观或低失调标准。</p>
+<p>重新布局先定中轴和匹配负载，压短内部高阻节点，检查两路至尾管的 R、交叉耦合、CK 到输入的注入及复位余量。保持输入对的局部环境一致，再比较回踢、失调与最慢判决时间。器件网表不能代替分布式 RC。</p></div>
+    <aside class="refs" id="files-SA-001"><h3>配套文件</h3>
+     <div class="sourcelinks"><a href="cases/SA-001_strongarm/v001/source/strongarm.sch" target="_blank" rel="noopener noreferrer">strongarm.sch</a><a href="cases/SA-001_strongarm/v001/source/strongarm.spice" target="_blank" rel="noopener noreferrer">strongarm.spice</a><a href="cases/SA-001_strongarm/v001/source/strongarm_extracted_clean.spice" target="_blank" rel="noopener noreferrer">strongarm_extracted_clean.spice</a><a href="cases/SA-001_strongarm/v001/source/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
+       <a href="cases/SA-001_strongarm/v001/geometry/summary.json" target="_blank" rel="noopener noreferrer">几何数据</a><a href="cases/SA-001_strongarm/v001/manifest.json" target="_blank" rel="noopener noreferrer">来源与校验值</a></div>
+     <h3>上游证据</h3><p>上游记录该快照 LVS 匹配。配套器件网表没有线阻线容。未核实同一 GDS 的 DRC 通过记录。</p><div class="sourcelinks"><a href="https://github.com/brubru6707/hungry-chippos-chipathon-2026/blob/db5886bf19809222c2535e2699d8d8371280fdb7/comparator/WORKLOG.md" target="_blank" rel="noopener noreferrer">设计者复提记录 ↗</a><a href="https://github.com/brubru6707/hungry-chippos-chipathon-2026/blob/db5886bf19809222c2535e2699d8d8371280fdb7/README.md" target="_blank" rel="noopener noreferrer">完整项目说明 ↗</a><a href="https://github.com/brubru6707/hungry-chippos-chipathon-2026/commit/db5886bf19809222c2535e2699d8d8371280fdb7" target="_blank" rel="noopener noreferrer">原始提交 ↗</a><a href="https://github.com/fossi-foundation/gf180mcu-pdk/blob/25ed9c64b64b8e1b93cc4d2d5cade4cd82383a9a/docs/physical_verification/design_manual/tables_clear/06_Drawn_layer10.csv" target="_blank" rel="noopener noreferrer">工艺层表 ↗</a></div>
+     <div class="origin">brubru6707/hungry-chippos-chipathon-2026<br>db5886bf1980　·　MIT</div>
+    </aside>
+    </section>
+    </article>
+<article id="case-SA-002" data-base="cases/SA-002_comparator/v001/" hidden>
+    <div class="topline"><div><div class="micro">SA-002　/　SKY130　/　v001</div>
+    <h2>StrongARM 与输出保持级</h2><p>从镜像摆位一直检查到实际的时钟耦合差。</p></div>
+    <a class="download" download href="cases/SA-002_comparator/v001/geometry/comparator.gds">↓　原始 GDS</a></div>
+    <div class="grid">
+    <section class="viewer">
+       <div class="views" role="group" aria-label="版图视图">
+       <button data-mode="full" aria-pressed="true">全图</button><button data-mode="devices" aria-pressed="false">器件层</button><button data-mode="routing" aria-pressed="false">互连层</button><button data-mode="detail" aria-pressed="false">局部</button>
+       <a class="zoom" href="cases/SA-002_comparator/v001/preview/full.svg" target="_blank" rel="noopener" aria-label="新窗口查看原图">放大 ↗</a></div>
+       <div class="stage"><img class="art" src="cases/SA-002_comparator/v001/preview/full.svg" alt="StrongARM 与输出保持级"></div>
+       <div class="cap">按 GDS 原始比例投影　·　圆点标记文字位置，虚线为注释</div>
+    </section>
+    <aside>
+       <h3>先看这里</h3><p>先在中轴两侧找半尾管，再切到布线层观察来自左侧的 inp、clk、inn 三根平行线。</p>
+       <dl><dt>顶层</dt><dd>comparator</dd><dt>外接框</dt><dd>110.4 × 32.705 µm</dd>
+       <dt>金属层</dt><dd>M1 · M2 · M3 · M4</dd><dt>端口</dt><dd>7 个</dd></dl>
+       <div class="hint"><b>迁移前注意</b><p>上游提取网表中 inn 和 inp 对 clk 的直接耦合相差约 2.96 fF。规则的轨道仍会造成不对称。</p></div>
+       <div class="minor"><a href="#read-SA-002">读图与复核 ↓</a><a href="#files-SA-002">配套文件 ↓</a></div>
+    </aside>
+    </div>
+    <section class="reading" id="read-SA-002"><div class="body"><h3>先分清两对输出</h3>
+<p><a href="cases/SA-002_comparator/v001/source/comparator.spice" target="_blank" rel="noopener noreferrer">设计网表</a> 的 M0a、M0b 是并联的两个半尾管。M1、M2 为输入对，M3–M6 形成再生对，M7–M10 完成预充。outn_l、outp_l 是动态节点，各经过一个反相器，再进入交叉 NOR 保持级。q、qb 是保持后的逻辑输出。只需锁存核心时，仍要按实际下一级负载重算输出环境。</p>
+<p><a href="cases/SA-002_comparator/v001/preview/devices.svg" target="_blank" rel="noopener noreferrer">器件图</a> 的中轴约在 x = 54.8 µm。两只尾管单元中心 x = 51.3、58.3 µm。输入器件靠内，缓冲和保持级分置外侧。先学它如何隔离两侧负载，再检查通道占用和端口方向。</p>
+<h3>用提取网表反查布线</h3>
+<p><a href="cases/SA-002_comparator/v001/preview/detail.svg" target="_blank" rel="noopener noreferrer">布线局部</a> 中 inp、clk、inn 的 M4 标签 y 依次为 19.48、20.38、21.28 µm。三线从同一侧入场。沿 y 所在的连续 M4 图形，inp 的 x 覆盖 0–40.4 µm，inn 延伸到 69.8 µm。等间距无法保证等长或等耦合。</p>
+<p>在 <a href="cases/SA-002_comparator/v001/source/comparator_pex.spice" target="_blank" rel="noopener noreferrer">上游电容提取网表</a> 顶层查以下器件。表中使用原始单位 fF，只比较相应节点间明确列出的电容。</p>
+<div class="wide"><table><tr><th>与 clk 直接耦合的两侧</th><th>一侧</th><th>另一侧</th><th>绝对差</th></tr><tr><td>输入</td><td>inp · C37 · 3.573400</td><td>inn · C1 · 6.536807</td><td>2.963407</td></tr><tr><td>内部放电</td><td>dp · C45 · 0.430597</td><td>dn · C57 · 0.656382</td><td>0.225785</td></tr><tr><td>动态输出</td><td>outn_l · C13 · 1.267801</td><td>outp_l · C68 · 1.060167</td><td>0.207634</td></tr></table></div>
+<p>这些差值提示优先复核的位置。没有隔离变量，无法仅凭表格归因于某一段线或直接换算失调。先试对称进线、缩短平行段或重排时钟通道，随后检查每侧绝对 R、全邻域 C、回流与跨层代价。禁止直接把整排 M4 通道设为目标设计的默认用层。</p>
+<h3>核对覆盖范围</h3>
+<p><a href="cases/SA-002_comparator/v001/source/comparator.lay.spice" target="_blank" rel="noopener noreferrer">布局提取</a> 与 <a href="cases/SA-002_comparator/v001/evidence/lvs.txt" target="_blank" rel="noopener noreferrer">Netgen 报告</a> 可对照，报告合并后双方均为 23 个器件、16 个网络，并出现基础器件 placeholder 提示。上游自述 DRC 为零，单独的 drc.txt 为空，不能单凭空文件判通过。<a href="cases/SA-002_comparator/v001/evidence/comparator_summary_postlayout.txt" target="_blank" rel="noopener noreferrer">后仿摘要</a> 的 MC 行为 n=0 和 nan，不能据此报告失调分布。提取网表中有 C 元件，未见独立 R 元件。</p></div>
+    <aside class="refs" id="files-SA-002"><h3>配套文件</h3>
+     <div class="sourcelinks"><a href="cases/SA-002_comparator/v001/source/comparator.spice" target="_blank" rel="noopener noreferrer">comparator.spice</a><a href="cases/SA-002_comparator/v001/source/comparator.lay.spice" target="_blank" rel="noopener noreferrer">comparator.lay.spice</a><a href="cases/SA-002_comparator/v001/source/comparator_pex.spice" target="_blank" rel="noopener noreferrer">comparator_pex.spice</a><a href="cases/SA-002_comparator/v001/evidence/lvs.txt" target="_blank" rel="noopener noreferrer">lvs.txt</a><a href="cases/SA-002_comparator/v001/evidence/comparator_summary_postlayout.txt" target="_blank" rel="noopener noreferrer">comparator_summary_postlayout.txt</a><a href="cases/SA-002_comparator/v001/source/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
+       <a href="cases/SA-002_comparator/v001/geometry/summary.json" target="_blank" rel="noopener noreferrer">几何数据</a><a href="cases/SA-002_comparator/v001/manifest.json" target="_blank" rel="noopener noreferrer">来源与校验值</a></div>
+     <h3>上游证据</h3><p>上游 Netgen 记录唯一匹配。有电容网表，缺完整线阻。上游 DRC 声明与空白输出分开记录，失调统计样本为 0。</p><div class="sourcelinks"><a href="https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/layout/comparator_layout.py" target="_blank" rel="noopener noreferrer">版图生成器 ↗</a><a href="https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/layout/rowcell.py" target="_blank" rel="noopener noreferrer">通道实现 ↗</a><a href="https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/layout/comparator/comparator.mag" target="_blank" rel="noopener noreferrer">原生 Magic 顶层 ↗</a><a href="https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/docs/verification.md" target="_blank" rel="noopener noreferrer">项目验证说明 ↗</a><a href="https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/layout/comparator/drc.txt" target="_blank" rel="noopener noreferrer">空白 DRC 输出 ↗</a><a href="https://github.com/SanskaarUndale21/sar10-cdac-sky130/commit/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d" target="_blank" rel="noopener noreferrer">原始提交 ↗</a><a href="https://github.com/fossi-foundation/skywater-pdk/blob/e8fc249dc5d0a56a0cac5f04ecf618b2f634e9a7/docs/rules/gds_layers.csv" target="_blank" rel="noopener noreferrer">工艺层表 ↗</a></div>
+     <div class="origin">SanskaarUndale21/sar10-cdac-sky130<br>88f57ad010ea　·　Apache-2.0</div>
+    </aside>
+    </section>
+    </article>
+<footer>图形根据原始 GDS 生成，省略部分标记层。层别、线宽、端口与验证结论均须在目标工艺重新核实。本地图册可离线使用，带 ↗ 的上游资料需要联网。</footer></main>
+<script>
+const articles=[...document.querySelectorAll('article')], menu=[...document.querySelectorAll('nav a')];
+function showCase(){
+ const part=location.hash.slice(1).replace(/^(read|files)-/,'');
+ const id=menu.some(x=>x.dataset.id===part)?part:menu[0].dataset.id;
+ menu.forEach(a=>a.setAttribute('aria-current',String(a.dataset.id===id)));
+ articles.forEach(a=>a.hidden=a.id!=='case-'+id);
+ const target=document.getElementById(location.hash.slice(1));
+ if(target)target.scrollIntoView();else window.scrollTo(0,0);
+}
+document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{
+ const a=b.closest('article'),url=a.dataset.base+'preview/'+b.dataset.mode+'.svg';
+ a.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+ a.querySelector('img').src=url;a.querySelector('.zoom').href=url;
+}));
+window.addEventListener('hashchange',showCase);showCase();
+</script></body></html>

@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "INV-001",
+      "title": "CMOS 反相器",
+      "current_revision": "v001",
+      "revisions": [
+        "v001"
+      ],
+      "library": "google/skywater-pdk-libs-sky130_fd_sc_hd",
+      "cell": "sky130_fd_sc_hd__inv_1",
+      "view": "GDSII",
+      "process": "SKY130",
+      "module_types": [
+        "反相器",
+        "inverter",
+        "INV",
+        "标准单元"
+      ],
+      "tags": [
+        "共栅",
+        "局部互连",
+        "供电轨",
+        "体端",
+        "单元边界"
+      ],
+      "status": "geometry_verified",
+      "manifest": "cases/INV-001_sky130_fd_sc_hd__inv_1/v001/manifest.json",
+      "notes": "cases/INV-001_sky130_fd_sc_hd__inv_1/v001/README.md",
+      "gds": "cases/INV-001_sky130_fd_sc_hd__inv_1/v001/geometry/sky130_fd_sc_hd__inv_1.gds",
+      "preview": "cases/INV-001_sky130_fd_sc_hd__inv_1/v001/preview/full.svg",
+      "license": "Apache-2.0",
+      "commit": "ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1",
+      "summary": "用一根栅和一条局部互连读懂输入、输出与供电。",
+      "caution": "两处 Y 属于一个逻辑输出。体端文字与供电文字重合，仍须单独核实阱和衬底接入。",
+      "upstream_evidence": "标准单元发布数据。未附此快照的 DRC、LVS 或寄生提取报告。",
+      "reference_role": "technique_only",
+      "reference_scope": [
+        "共栅接入",
+        "输出引脚",
+        "标准单元边界"
+      ]
+    },
+    {
+      "id": "CM-001",
+      "title": "NMOS 电流镜",
+      "current_revision": "v001",
+      "revisions": [
+        "v001"
+      ],
+      "library": "naveenrnq/inside-silicon-analog-layout",
+      "cell": "NMIRROR3",
+      "view": "GDSII",
+      "process": "SKY130",
+      "module_types": [
+        "电流镜",
+        "current mirror",
+        "NMOS",
+        "双输出"
+      ],
+      "tags": [
+        "分指",
+        "dummy",
+        "交错排列",
+        "共栅",
+        "梯度",
+        "VSS 回流"
+      ],
+      "status": "geometry_verified",
+      "manifest": "cases/CM-001_NMIRROR3/v001/manifest.json",
+      "notes": "cases/CM-001_NMIRROR3/v001/README.md",
+      "gds": "cases/CM-001_NMIRROR3/v001/geometry/NMIRROR3.gds",
+      "preview": "cases/CM-001_NMIRROR3/v001/preview/full.svg",
+      "license": "Apache-2.0",
+      "commit": "da491d05f13d38f0354a5159cfef712bd63fc389",
+      "summary": "对照 1∶1∶2 的器件比例、分指、边缘 dummy 和参考支路。",
+      "caution": "XM3 分置两端。XM1 和 XM2 的中心相差 1.56 µm，不能把三组都叫作共质心。",
+      "upstream_evidence": "上游 Magic 报告 0 项，Netgen 报告唯一匹配。比对参考含两只 dummy，报告也列出器件占位提示。",
+      "reference_role": "technique_only",
+      "reference_scope": [
+        "分指与 dummy",
+        "支路中心对照",
+        "源端回流"
+      ]
+    },
+    {
+      "id": "OTA-001",
+      "title": "五管 OTA",
+      "current_revision": "v001",
+      "revisions": [
+        "v001"
+      ],
+      "library": "mole99/sky130_leo_ip__ota5t",
+      "cell": "sky130_leo_ip__ota5t",
+      "view": "GDSII",
+      "process": "SKY130",
+      "module_types": [
+        "五管OTA",
+        "5T OTA",
+        "跨导放大器",
+        "差分对",
+        "电流镜"
+      ],
+      "tags": [
+        "输入匹配",
+        "尾电流",
+        "单端输出",
+        "护环",
+        "高层金属",
+        "时域与频域"
+      ],
+      "status": "geometry_verified",
+      "manifest": "cases/OTA-001_sky130_leo_ip__ota5t/v001/manifest.json",
+      "notes": "cases/OTA-001_sky130_leo_ip__ota5t/v001/README.md",
+      "gds": "cases/OTA-001_sky130_leo_ip__ota5t/v001/geometry/sky130_leo_ip__ota5t.gds",
+      "preview": "cases/OTA-001_sky130_leo_ip__ota5t/v001/preview/full.svg",
+      "license": "Apache-2.0",
+      "commit": "7c2cd7a68db53ce5ba928d368c51bcd770df820c",
+      "summary": "分开看输入对、镜像负载、尾管和额外偏置器件。",
+      "caution": "五管指放大核心。原理图还有 M6 偏置管和 M7–M9 三只辅助管，合计九个 MOS 实例。",
+      "upstream_evidence": "上游有 CACE 物理检查和 RCX 结果。报告尺寸与当前 GDS 全图外接框不同，尚未建立同一输入的证据。",
+      "reference_role": "technique_only",
+      "reference_scope": [
+        "输入端邻近环境",
+        "偏置与护环分区"
+      ]
+    },
+    {
+      "id": "SA-001",
+      "title": "StrongARM 独立核心",
+      "current_revision": "v001",
+      "revisions": [
+        "v001"
+      ],
+      "library": "brubru6707/hungry-chippos-chipathon-2026",
+      "cell": "strongarm",
+      "view": "GDSII",
+      "process": "GF180MCU-D",
+      "module_types": [
+        "StrongARM",
+        "动态比较器",
+        "锁存器",
+        "11管"
+      ],
+      "tags": [
+        "预充电",
+        "交叉耦合",
+        "尾开关",
+        "拓扑核对"
+      ],
+      "status": "geometry_verified",
+      "manifest": "cases/SA-001_strongarm/v001/manifest.json",
+      "notes": "cases/SA-001_strongarm/v001/README.md",
+      "gds": "cases/SA-001_strongarm/v001/geometry/strongarm_LVS_CLEAN_2026-07-10_10h44m1783694640.gds",
+      "preview": "cases/SA-001_strongarm/v001/preview/full.svg",
+      "license": "MIT",
+      "commit": "db5886bf19809222c2535e2699d8d8371280fdb7",
+      "summary": "沿 11 管动态锁存器追踪复位、差分放电和正反馈。",
+      "caution": "仅查电路拓扑和相位，排除摆位、布线和用层模仿。LVS 与 DRC 对应不同快照。",
+      "upstream_evidence": "上游记录该快照 LVS 匹配。配套器件网表没有线阻线容。未核实同一 GDS 的 DRC 通过记录。",
+      "reference_role": "topology_only",
+      "reference_scope": [
+        "器件连接",
+        "预充与再生相位"
+      ]
+    },
+    {
+      "id": "SA-002",
+      "title": "StrongARM 与输出保持级",
+      "current_revision": "v001",
+      "revisions": [
+        "v001"
+      ],
+      "library": "SanskaarUndale21/sar10-cdac-sky130",
+      "cell": "comparator",
+      "view": "GDSII",
+      "process": "SKY130",
+      "module_types": [
+        "StrongARM",
+        "动态比较器",
+        "SAR ADC",
+        "缓冲器",
+        "SR锁存器"
+      ],
+      "tags": [
+        "镜像摆位",
+        "成对走线",
+        "时钟耦合",
+        "高层金属",
+        "寄生电容",
+        "输出隔离"
+      ],
+      "status": "geometry_verified",
+      "manifest": "cases/SA-002_comparator/v001/manifest.json",
+      "notes": "cases/SA-002_comparator/v001/README.md",
+      "gds": "cases/SA-002_comparator/v001/geometry/comparator.gds",
+      "preview": "cases/SA-002_comparator/v001/preview/full.svg",
+      "license": "Apache-2.0",
+      "commit": "88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d",
+      "summary": "从镜像摆位一直检查到实际的时钟耦合差。",
+      "caution": "上游提取网表中 inn 和 inp 对 clk 的直接耦合相差约 2.96 fF。规则的轨道仍会造成不对称。",
+      "upstream_evidence": "上游 Netgen 记录唯一匹配。有电容网表，缺完整线阻。上游 DRC 声明与空白输出分开记录，失调统计样本为 0。",
+      "reference_role": "technique_only",
+      "reference_scope": [
+        "输出隔离",
+        "时钟耦合差异复核"
+      ]
+    }
+  ]
+}

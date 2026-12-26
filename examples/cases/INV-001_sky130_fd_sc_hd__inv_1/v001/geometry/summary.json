@@ -1,0 +1,345 @@
+{
+  "sha256": "18a9cfa399957c7c7b5fc75175e03fc921d56ecc6b8de8fae34ba301bb7914c4",
+  "layer_map": "sky130",
+  "top": "sky130_fd_sc_hd__inv_1",
+  "dbu_um": 0.001,
+  "cell_definitions": 1,
+  "bbox_um": [
+    -0.19,
+    -0.24,
+    1.57,
+    2.96
+  ],
+  "empty_cell_definitions": [],
+  "span_um": [
+    1.76,
+    3.2
+  ],
+  "metals_present": [
+    "M1"
+  ],
+  "active_poly_crossings": [
+    [
+      0.6,
+      0.235,
+      0.75,
+      0.885
+    ],
+    [
+      0.6,
+      1.485,
+      0.75,
+      2.485
+    ]
+  ],
+  "top_text": [
+    {
+      "text": "A",
+      "layer": "67/5",
+      "xy_um": [
+        0.445,
+        1.19
+      ]
+    },
+    {
+      "text": "VGND",
+      "layer": "68/5",
+      "xy_um": [
+        0.23,
+        0.0
+      ]
+    },
+    {
+      "text": "VNB",
+      "layer": "64/59",
+      "xy_um": [
+        0.23,
+        0.0
+      ]
+    },
+    {
+      "text": "VPB",
+      "layer": "64/5",
+      "xy_um": [
+        0.23,
+        2.72
+      ]
+    },
+    {
+      "text": "VPWR",
+      "layer": "68/5",
+      "xy_um": [
+        0.23,
+        2.72
+      ]
+    },
+    {
+      "text": "Y",
+      "layer": "67/5",
+      "xy_um": [
+        0.905,
+        1.19
+      ]
+    },
+    {
+      "text": "Y",
+      "layer": "67/5",
+      "xy_um": [
+        0.905,
+        1.53
+      ]
+    },
+    {
+      "text": "inv_1",
+      "layer": "83/44",
+      "xy_um": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "layers": {
+    "122/16": {
+      "gds": "122/16",
+      "polygons_before_merge": 2,
+      "merged_area_um2": 0.0289,
+      "bbox_um": [
+        0.145,
+        -0.085,
+        0.315,
+        0.085
+      ]
+    },
+    "236/0": {
+      "gds": "236/0",
+      "polygons_before_merge": 1,
+      "merged_area_um2": 3.7536,
+      "bbox_um": [
+        0.0,
+        0.0,
+        1.38,
+        2.72
+      ]
+    },
+    "64/16": {
+      "gds": "64/16",
+      "polygons_before_merge": 2,
+      "merged_area_um2": 0.0289,
+      "bbox_um": [
+        0.145,
+        2.635,
+        0.315,
+        2.805
+      ]
+    },
+    "64/5": {
+      "gds": "64/5",
+      "polygons_before_merge": 0,
+      "merged_area_um2": 0.0,
+      "bbox_um": [
+        0.001,
+        0.001,
+        -0.001,
+        -0.001
+      ]
+    },
+    "64/59": {
+      "gds": "64/59",
+      "polygons_before_merge": 0,
+      "merged_area_um2": 0.0,
+      "bbox_um": [
+        0.001,
+        0.001,
+        -0.001,
+        -0.001
+      ]
+    },
+    "67/16": {
+      "gds": "67/16",
+      "polygons_before_merge": 3,
+      "merged_area_um2": 0.0867,
+      "bbox_um": [
+        0.36,
+        1.105,
+        0.99,
+        1.615
+      ]
+    },
+    "67/5": {
+      "gds": "67/5",
+      "polygons_before_merge": 0,
+      "merged_area_um2": 0.0,
+      "bbox_um": [
+        0.001,
+        0.001,
+        -0.001,
+        -0.001
+      ]
+    },
+    "68/16": {
+      "gds": "68/16",
+      "polygons_before_merge": 4,
+      "merged_area_um2": 0.0578,
+      "bbox_um": [
+        0.145,
+        -0.085,
+        0.315,
+        2.805
+      ]
+    },
+    "68/5": {
+      "gds": "68/5",
+      "polygons_before_merge": 0,
+      "merged_area_um2": 0.0,
+      "bbox_um": [
+        0.001,
+        0.001,
+        -0.001,
+        -0.001
+      ]
+    },
+    "78/44": {
+      "gds": "78/44",
+      "polygons_before_merge": 1,
+      "merged_area_um2": 2.0286,
+      "bbox_um": [
+        0.0,
+        1.25,
+        1.38,
+        2.72
+      ]
+    },
+    "83/44": {
+      "gds": "83/44",
+      "polygons_before_merge": 0,
+      "merged_area_um2": 0.0,
+      "bbox_um": [
+        0.001,
+        0.001,
+        -0.001,
+        -0.001
+      ]
+    },
+    "93/44": {
+      "gds": "93/44",
+      "polygons_before_merge": 1,
+      "merged_area_um2": 1.6629,
+      "bbox_um": [
+        0.0,
+        -0.19,
+        1.38,
+        1.015
+      ]
+    },
+    "94/20": {
+      "gds": "94/20",
+      "polygons_before_merge": 1,
+      "merged_area_um2": 2.1459,
+      "bbox_um": [
+        0.0,
+        1.355,
+        1.38,
+        2.91
+      ]
+    },
+    "95/20": {
+      "gds": "95/20",
+      "polygons_before_merge": 1,
+      "merged_area_um2": 0.5106,
+      "bbox_um": [
+        0.0,
+        0.975,
+        1.38,
+        1.345
+      ]
+    },
+    "LI": {
+      "gds": "67/20",
+      "polygons_before_merge": 6,
+      "merged_area_um2": 1.6457,
+      "bbox_um": [
+        0.0,
+        -0.085,
+        1.38,
+        2.805
+      ]
+    },
+    "M1": {
+      "gds": "68/20",
+      "polygons_before_merge": 2,
+      "merged_area_um2": 1.3248,
+      "bbox_um": [
+        0.0,
+        -0.24,
+        1.38,
+        2.96
+      ]
+    },
+    "Nwell": {
+      "gds": "64/20",
+      "polygons_before_merge": 1,
+      "merged_area_um2": 2.8248,
+      "bbox_um": [
+        -0.19,
+        1.305,
+        1.57,
+        2.91
+      ]
+    },
+    "active": {
+      "gds": "65/20",
+      "polygons_before_merge": 2,
+      "merged_area_um2": 1.1055,
+      "bbox_um": [
+        0.34,
+        0.235,
+        1.01,
+        2.485
+      ]
+    },
+    "areaid.sc": {
+      "gds": "81/4",
+      "polygons_before_merge": 1,
+      "merged_area_um2": 3.7536,
+      "bbox_um": [
+        0.0,
+        0.0,
+        1.38,
+        2.72
+      ]
+    },
+    "licon": {
+      "gds": "66/44",
+      "polygons_before_merge": 11,
+      "merged_area_um2": 0.3179,
+      "bbox_um": [
+        0.38,
+        0.315,
+        0.97,
+        2.425
+      ]
+    },
+    "mcon": {
+      "gds": "67/44",
+      "polygons_before_merge": 6,
+      "merged_area_um2": 0.1734,
+      "bbox_um": [
+        0.145,
+        -0.085,
+        1.235,
+        2.805
+      ]
+    },
+    "poly": {
+      "gds": "66/20",
+      "polygons_before_merge": 1,
+      "merged_area_um2": 0.4689,
+      "bbox_um": [
+        0.32,
+        0.105,
+        0.75,
+        2.615
+      ]
+    }
+  }
+}

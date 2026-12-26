@@ -1,0 +1,328 @@
+{
+  "sha256": "cdf3525e422b664cfe9b45261dc3cf3403debb085a8ca7bdb50e058324d50c27",
+  "layer_map": "sky130",
+  "top": "NMIRROR3",
+  "dbu_um": 0.001,
+  "cell_definitions": 1,
+  "bbox_um": [
+    -2.86,
+    -1.21,
+    9.88,
+    4.14
+  ],
+  "empty_cell_definitions": [],
+  "span_um": [
+    12.74,
+    5.35
+  ],
+  "metals_present": [
+    "M1",
+    "M2"
+  ],
+  "active_poly_crossings": [
+    [
+      0.265,
+      0.425,
+      0.765,
+      2.425
+    ],
+    [
+      1.045,
+      0.425,
+      1.545,
+      2.425
+    ],
+    [
+      1.825,
+      0.425,
+      2.325,
+      2.425
+    ],
+    [
+      2.605,
+      0.425,
+      3.105,
+      2.425
+    ],
+    [
+      3.385,
+      0.425,
+      3.885,
+      2.425
+    ],
+    [
+      4.165,
+      0.425,
+      4.665,
+      2.425
+    ],
+    [
+      4.945,
+      0.425,
+      5.445,
+      2.425
+    ],
+    [
+      5.725,
+      0.425,
+      6.225,
+      2.425
+    ],
+    [
+      6.505,
+      0.425,
+      7.005,
+      2.425
+    ],
+    [
+      7.285,
+      0.425,
+      7.785,
+      2.425
+    ]
+  ],
+  "top_text": [
+    {
+      "text": "IREF",
+      "layer": "69/16",
+      "xy_um": [
+        -2.7,
+        3.78
+      ]
+    },
+    {
+      "text": "IREF",
+      "layer": "69/5",
+      "xy_um": [
+        -2.7,
+        3.78
+      ]
+    },
+    {
+      "text": "OUT1",
+      "layer": "69/16",
+      "xy_um": [
+        -2.7,
+        0.54
+      ]
+    },
+    {
+      "text": "OUT1",
+      "layer": "69/5",
+      "xy_um": [
+        -2.7,
+        0.54
+      ]
+    },
+    {
+      "text": "OUT2",
+      "layer": "69/16",
+      "xy_um": [
+        -2.7,
+        1.62
+      ]
+    },
+    {
+      "text": "OUT2",
+      "layer": "69/5",
+      "xy_um": [
+        -2.7,
+        1.62
+      ]
+    },
+    {
+      "text": "VSS",
+      "layer": "68/16",
+      "xy_um": [
+        -2.7,
+        -0.54
+      ]
+    },
+    {
+      "text": "VSS",
+      "layer": "68/5",
+      "xy_um": [
+        -2.7,
+        -0.54
+      ]
+    }
+  ],
+  "layers": {
+    "68/16": {
+      "gds": "68/16",
+      "polygons_before_merge": 1,
+      "merged_area_um2": 0.1024,
+      "bbox_um": [
+        -2.86,
+        -0.7,
+        -2.54,
+        -0.38
+      ]
+    },
+    "68/5": {
+      "gds": "68/5",
+      "polygons_before_merge": 0,
+      "merged_area_um2": 0.0,
+      "bbox_um": [
+        0.001,
+        0.001,
+        -0.001,
+        -0.001
+      ]
+    },
+    "69/16": {
+      "gds": "69/16",
+      "polygons_before_merge": 3,
+      "merged_area_um2": 0.3072,
+      "bbox_um": [
+        -2.86,
+        0.38,
+        -2.54,
+        3.94
+      ]
+    },
+    "69/5": {
+      "gds": "69/5",
+      "polygons_before_merge": 0,
+      "merged_area_um2": 0.0,
+      "bbox_um": [
+        0.001,
+        0.001,
+        -0.001,
+        -0.001
+      ]
+    },
+    "93/44": {
+      "gds": "93/44",
+      "polygons_before_merge": 1,
+      "merged_area_um2": 18.675,
+      "bbox_um": [
+        -0.125,
+        0.3,
+        8.175,
+        2.55
+      ]
+    },
+    "94/20": {
+      "gds": "94/20",
+      "polygons_before_merge": 4,
+      "merged_area_um2": 14.418,
+      "bbox_um": [
+        -0.715,
+        -0.81,
+        8.765,
+        4.14
+      ]
+    },
+    "95/20": {
+      "gds": "95/20",
+      "polygons_before_merge": 1,
+      "merged_area_um2": 6.8432,
+      "bbox_um": [
+        0.265,
+        2.515,
+        7.785,
+        3.425
+      ]
+    },
+    "LI": {
+      "gds": "67/20",
+      "polygons_before_merge": 17,
+      "merged_area_um2": 10.5944,
+      "bbox_um": [
+        -0.59,
+        -0.685,
+        8.64,
+        4.015
+      ]
+    },
+    "M1": {
+      "gds": "68/20",
+      "polygons_before_merge": 37,
+      "merged_area_um2": 16.1152,
+      "bbox_um": [
+        -2.86,
+        -1.21,
+        9.88,
+        3.4
+      ]
+    },
+    "M2": {
+      "gds": "69/20",
+      "polygons_before_merge": 33,
+      "merged_area_um2": 13.3204,
+      "bbox_um": [
+        -2.86,
+        -0.67,
+        9.88,
+        3.94
+      ]
+    },
+    "V1": {
+      "gds": "68/44",
+      "polygons_before_merge": 19,
+      "merged_area_um2": 0.4275,
+      "bbox_um": [
+        -2.775,
+        -0.615,
+        9.795,
+        3.315
+      ]
+    },
+    "active": {
+      "gds": "65/20",
+      "polygons_before_merge": 1,
+      "merged_area_um2": 16.1,
+      "bbox_um": [
+        0.0,
+        0.425,
+        8.05,
+        2.425
+      ]
+    },
+    "licon": {
+      "gds": "66/44",
+      "polygons_before_merge": 139,
+      "merged_area_um2": 4.0171,
+      "bbox_um": [
+        -0.53,
+        -0.625,
+        8.58,
+        3.955
+      ]
+    },
+    "mcon": {
+      "gds": "67/44",
+      "polygons_before_merge": 90,
+      "merged_area_um2": 2.601,
+      "bbox_um": [
+        -0.38,
+        -0.625,
+        8.43,
+        3.325
+      ]
+    },
+    "poly": {
+      "gds": "66/20",
+      "polygons_before_merge": 27,
+      "merged_area_um2": 15.6568,
+      "bbox_um": [
+        0.265,
+        0.295,
+        7.785,
+        3.405
+      ]
+    },
+    "tap": {
+      "gds": "65/44",
+      "polygons_before_merge": 4,
+      "merged_area_um2": 7.743,
+      "bbox_um": [
+        -0.59,
+        -0.685,
+        8.64,
+        4.015
+      ]
+    }
+  }
+}

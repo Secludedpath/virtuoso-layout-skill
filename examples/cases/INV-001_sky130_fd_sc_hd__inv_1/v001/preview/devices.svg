@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="960" viewBox="0 0 840 960" role="img" aria-label="INV-001 Device layers">
+<title>INV-001 · Device layers · sky130_fd_sc_hd__inv_1</title>
+<rect width="100%" height="100%" fill="#0d1b2b"/>
+<g font-family="Arial, sans-serif">
+<text x="26.00" y="37.00" font-size="19" font-weight="700" fill="#75e0d5" text-anchor="start">INV-001</text>
+<text x="171.00" y="37.00" font-size="19" font-weight="600" fill="#f2f9ff" text-anchor="start">Device layers</text>
+<text x="813.00" y="37.00" font-size="17" font-weight="500" fill="#b4cadd" text-anchor="end">1.76 × 3.2 µm   /   SKY130</text>
+<path d="M25.00 57.00L815.00 57.00" stroke="#35475c" stroke-width="1"/>
+<g transform="translate(252.2437500,808.6500000) scale(0.243125000,-0.243125000)">
+<path id="Nwell" d="M-190,1305 -190,2910 1570,2910 1570,1305Z" fill="#7898be" fill-opacity="0.18" fill-rule="evenodd" stroke="#7898be" stroke-opacity=".92" stroke-width="3.49614"/>
+<path id="active" d="M340,235 340,885 1010,885 1010,235ZM340,1485 340,2485 1010,2485 1010,1485Z" fill="#56c892" fill-opacity="0.86" fill-rule="evenodd" stroke="#56c892" stroke-opacity=".92" stroke-width="3.49614"/>
+<path id="poly" d="M600,105 600,995 320,995 320,1325 600,1325 600,2615 750,2615 750,105Z" fill="#fa765d" fill-opacity="0.86" fill-rule="evenodd" stroke="#fa765d" stroke-opacity=".92" stroke-width="3.49614"/>
+<path id="licon" d="M380,315 380,485 550,485 550,315ZM800,315 800,485 970,485 970,315ZM380,655 380,825 550,825 550,655ZM800,655 800,825 970,825 970,655ZM400,1075 400,1245 570,1245 570,1075ZM380,1575 380,1745 550,1745 550,1575ZM800,1575 800,1745 970,1745 970,1575ZM380,1915 380,2085 550,2085 550,1915ZM800,1915 800,2085 970,2085 970,1915ZM380,2255 380,2425 550,2425 550,2255ZM800,2255 800,2425 970,2425 970,2255Z" fill="#dfd5cb" fill-opacity="0.78" fill-rule="evenodd" stroke="#172234" stroke-opacity=".92" stroke-width="3.49614"/>
+<rect x="0" y="0" width="1380" height="2720" fill="none" stroke="#f1f2f9" stroke-width="6.580976863753214" stroke-dasharray="28.79177377892031 20.565552699228792"/>
+</g>
+<path d="M25.00 903.00L815.00 903.00" stroke="#35475c" stroke-width="1"/>
+<rect x="238.00" y="926" width="12" height="12" rx="2" fill="#7898be"/>
+<text x="256.00" y="938.00" font-size="15" font-weight="500" fill="#d9e5f1" text-anchor="start">N-well</text>
+<rect x="329.00" y="926" width="12" height="12" rx="2" fill="#56c892"/>
+<text x="347.00" y="938.00" font-size="15" font-weight="500" fill="#d9e5f1" text-anchor="start">Active</text>
+<rect x="420.00" y="926" width="12" height="12" rx="2" fill="#fa765d"/>
+<text x="438.00" y="938.00" font-size="15" font-weight="500" fill="#d9e5f1" text-anchor="start">Poly</text>
+<rect x="511.00" y="926" width="12" height="12" rx="2" fill="#f6f9fc"/>
+<text x="529.00" y="938.00" font-size="15" font-weight="500" fill="#d9e5f1" text-anchor="start">cuts</text>
+</g></svg>

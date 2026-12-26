@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="960" viewBox="0 0 840 960" role="img" aria-label="INV-001 Interconnect">
+<title>INV-001 · Interconnect · sky130_fd_sc_hd__inv_1</title>
+<rect width="100%" height="100%" fill="#0d1b2b"/>
+<g font-family="Arial, sans-serif">
+<text x="26.00" y="37.00" font-size="19" font-weight="700" fill="#75e0d5" text-anchor="start">INV-001</text>
+<text x="171.00" y="37.00" font-size="19" font-weight="600" fill="#f2f9ff" text-anchor="start">Interconnect</text>
+<text x="813.00" y="37.00" font-size="17" font-weight="500" fill="#b4cadd" text-anchor="end">1.76 × 3.2 µm   /   SKY130</text>
+<path d="M25.00 57.00L815.00 57.00" stroke="#35475c" stroke-width="1"/>
+<g transform="translate(252.2437500,808.6500000) scale(0.243125000,-0.243125000)">
+<path id="LI" d="M0,-85 0,85 320,85 320,905 550,905 550,85 1380,85 1380,-85ZM320,1075 320,1315 650,1315 650,1075ZM720,255 720,885 820,885 820,1485 720,1485 720,2465 1050,2465 1050,255ZM340,1495 340,2635 0,2635 0,2805 1380,2805 1380,2635 550,2635 550,1495Z" fill="#ceb38a" fill-opacity="0.62" fill-rule="evenodd" stroke="#ceb38a" stroke-opacity=".92" stroke-width="3.49614"/>
+<path id="M1" d="M0,-240 0,240 1380,240 1380,-240ZM0,2480 0,2960 1380,2960 1380,2480Z" fill="#58c6ff" fill-opacity="0.73" fill-rule="evenodd" stroke="#58c6ff" stroke-opacity=".92" stroke-width="3.49614"/>
+<path id="mcon" d="M145,-85 145,85 315,85 315,-85ZM605,-85 605,85 775,85 775,-85ZM1065,-85 1065,85 1235,85 1235,-85ZM145,2635 145,2805 315,2805 315,2635ZM605,2635 605,2805 775,2805 775,2635ZM1065,2635 1065,2805 1235,2805 1235,2635Z" fill="#dfd5cb" fill-opacity="0.9" fill-rule="evenodd" stroke="#172234" stroke-opacity=".92" stroke-width="3.49614"/>
+<rect x="0" y="0" width="1380" height="2720" fill="none" stroke="#f1f2f9" stroke-width="6.580976863753214" stroke-dasharray="28.79177377892031 20.565552699228792"/>
+</g>
+<path d="M360.43 519.33L196.05 519.33L166.05 519.33" fill="none" stroke="#132337" stroke-width="3.4" opacity=".83"/>
+<path d="M360.43 519.33L196.05 519.33L166.05 519.33" fill="none" stroke="#c9e1f2" stroke-width="1.45" stroke-dasharray="6 3"/>
+<circle cx="360.43" cy="519.33" r="4.4" fill="#152740" stroke="#f2f9ff" stroke-width="2"/>
+<text x="160.05" y="525.33" font-size="17" font-weight="700" fill="#f2faff" text-anchor="end">A</text>
+<path d="M308.16 147.35L643.95 147.35L673.95 147.35" fill="none" stroke="#132337" stroke-width="3.4" opacity=".83"/>
+<path d="M308.16 147.35L643.95 147.35L673.95 147.35" fill="none" stroke="#c9e1f2" stroke-width="1.45" stroke-dasharray="6 3"/>
+<circle cx="308.16" cy="147.35" r="4.4" fill="#152740" stroke="#f2f9ff" stroke-width="2"/>
+<text x="679.95" y="153.35" font-size="17" font-weight="700" fill="#f2faff" text-anchor="start">VPWR</text>
+<path d="M472.27 436.67L643.95 436.67L673.95 436.67" fill="none" stroke="#132337" stroke-width="3.4" opacity=".83"/>
+<path d="M472.27 436.67L643.95 436.67L673.95 436.67" fill="none" stroke="#c9e1f2" stroke-width="1.45" stroke-dasharray="6 3"/>
+<circle cx="472.27" cy="436.67" r="4.4" fill="#152740" stroke="#f2f9ff" stroke-width="2"/>
+<text x="679.95" y="442.67" font-size="17" font-weight="700" fill="#f2faff" text-anchor="start">Y</text>
+<path d="M472.27 519.33L643.95 519.33L673.95 519.33" fill="none" stroke="#132337" stroke-width="3.4" opacity=".83"/>
+<path d="M472.27 519.33L643.95 519.33L673.95 519.33" fill="none" stroke="#c9e1f2" stroke-width="1.45" stroke-dasharray="6 3"/>
+<circle cx="472.27" cy="519.33" r="4.4" fill="#152740" stroke="#f2f9ff" stroke-width="2"/>
+<text x="679.95" y="525.33" font-size="17" font-weight="700" fill="#f2faff" text-anchor="start">Y</text>
+<path d="M308.16 808.65L643.95 808.65L673.95 808.65" fill="none" stroke="#132337" stroke-width="3.4" opacity=".83"/>
+<path d="M308.16 808.65L643.95 808.65L673.95 808.65" fill="none" stroke="#c9e1f2" stroke-width="1.45" stroke-dasharray="6 3"/>
+<circle cx="308.16" cy="808.65" r="4.4" fill="#152740" stroke="#f2f9ff" stroke-width="2"/>
+<text x="679.95" y="814.65" font-size="17" font-weight="700" fill="#f2faff" text-anchor="start">VGND</text>
+<path d="M25.00 903.00L815.00 903.00" stroke="#35475c" stroke-width="1"/>
+<rect x="283.50" y="926" width="12" height="12" rx="2" fill="#ceb38a"/>
+<text x="301.50" y="938.00" font-size="15" font-weight="500" fill="#d9e5f1" text-anchor="start">LI</text>
+<rect x="374.50" y="926" width="12" height="12" rx="2" fill="#58c6ff"/>
+<text x="392.50" y="938.00" font-size="15" font-weight="500" fill="#d9e5f1" text-anchor="start">M1</text>
+<rect x="465.50" y="926" width="12" height="12" rx="2" fill="#f6f9fc"/>
+<text x="483.50" y="938.00" font-size="15" font-weight="500" fill="#d9e5f1" text-anchor="start">cuts</text>
+</g></svg>

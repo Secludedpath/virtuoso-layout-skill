@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "SA-001",
+  "revision": "v001",
+  "title": "StrongARM 独立核心",
+  "status": "geometry_verified",
+  "source": {
+    "repository": "brubru6707/hungry-chippos-chipathon-2026",
+    "commit": "db5886bf19809222c2535e2699d8d8371280fdb7",
+    "license": "MIT",
+    "license_file": "source/LICENSE",
+    "link": "https://github.com/brubru6707/hungry-chippos-chipathon-2026/commit/db5886bf19809222c2535e2699d8d8371280fdb7",
+    "layer_reference": "https://github.com/fossi-foundation/gf180mcu-pdk/blob/25ed9c64b64b8e1b93cc4d2d5cade4cd82383a9a/docs/physical_verification/design_manual/tables_clear/06_Drawn_layer10.csv",
+    "additional_links": [
+      {
+        "label": "设计者复提记录",
+        "url": "https://github.com/brubru6707/hungry-chippos-chipathon-2026/blob/db5886bf19809222c2535e2699d8d8371280fdb7/comparator/WORKLOG.md"
+      },
+      {
+        "label": "完整项目说明",
+        "url": "https://github.com/brubru6707/hungry-chippos-chipathon-2026/blob/db5886bf19809222c2535e2699d8d8371280fdb7/README.md"
+      }
+    ]
+  },
+  "layout": {
+    "top": "strongarm",
+    "format": "GDSII",
+    "path": "geometry/strongarm_LVS_CLEAN_2026-07-10_10h44m1783694640.gds",
+    "sha256": "21431039f53c5136bc17f783783c841d2130b3063ad5056b63b05758828463f4",
+    "layer_map": "gf180mcuD",
+    "ports": [
+      "VDD",
+      "CK",
+      "VOUT2",
+      "VOUT1",
+      "VIN1",
+      "VIN2",
+      "VSS"
+    ],
+    "span_um": [
+      83.25,
+      49.63
+    ],
+    "metal_layers": [
+      "M1",
+      "M2"
+    ],
+    "focus_xyxy_um": [
+      -16.7,
+      -11.2,
+      19,
+      13.75
+    ]
+  },
+  "verification": {
+    "readback": "KLayout 0.30.14",
+    "upstream_summary": "上游记录该快照 LVS 匹配。配套器件网表没有线阻线容。未核实同一 GDS 的 DRC 通过记录。",
+    "local_drc": "not_run",
+    "local_lvs": "not_run",
+    "local_pex": "not_run",
+    "local_simulation": "not_run",
+    "signoff": "unverified"
+  },
+  "files": {
+    "geometry/strongarm_LVS_CLEAN_2026-07-10_10h44m1783694640.gds": {
+      "upstream": "comparator/layout/backups/strongarm_LVS_CLEAN_2026-07-10_10h44m1783694640.gds",
+      "blob": "22c31b35892011ca6a257a43df3cb3b0c4ce4b16",
+      "url": "https://github.com/brubru6707/hungry-chippos-chipathon-2026/blob/db5886bf19809222c2535e2699d8d8371280fdb7/comparator/layout/backups/strongarm_LVS_CLEAN_2026-07-10_10h44m1783694640.gds",
+      "sha256": "21431039f53c5136bc17f783783c841d2130b3063ad5056b63b05758828463f4",
+      "size": 12216
+    },
+    "source/strongarm.sch": {
+      "upstream": "comparator/schematic/strongarm.sch",
+      "blob": "189e73313e95b8f16badf51ee0ac6ba466570e98",
+      "url": "https://github.com/brubru6707/hungry-chippos-chipathon-2026/blob/db5886bf19809222c2535e2699d8d8371280fdb7/comparator/schematic/strongarm.sch",
+      "sha256": "84cf3ca756337022d7d9917bea319b2251357c157c1f04fd3d6ed6e9fc739f80",
+      "size": 6267
+    },
+    "source/strongarm.spice": {
+      "upstream": "comparator/schematic/strongarm.spice",
+      "blob": "e15f815760beb5e5fc3e06d3373cdf05d8086a9f",
+      "url": "https://github.com/brubru6707/hungry-chippos-chipathon-2026/blob/db5886bf19809222c2535e2699d8d8371280fdb7/comparator/schematic/strongarm.spice",
+      "sha256": "e3d1ecd992f3b6fb9df94e32e4f379ea3ff0d8ad172afdacc23a35ab87c32f65",
+      "size": 739
+    },
+    "source/strongarm_extracted_clean.spice": {
+      "upstream": "comparator/layout/strongarm_extracted_clean.spice",
+      "blob": "0f256aec00b0beefb8e011e1b9ab398136e9504a",
+      "url": "https://github.com/brubru6707/hungry-chippos-chipathon-2026/blob/db5886bf19809222c2535e2699d8d8371280fdb7/comparator/layout/strongarm_extracted_clean.spice",
+      "sha256": "088d947d75023d069f39c5ef0dc8dccc9d8b6d750dc800465bdeb6f5f7654af6",
+      "size": 1250
+    },
+    "source/LICENSE": {
+      "upstream": "LICENSE",
+      "blob": "909f864adb3be87213f211e220bfb48a3399493f",
+      "url": "https://github.com/brubru6707/hungry-chippos-chipathon-2026/blob/db5886bf19809222c2535e2699d8d8371280fdb7/LICENSE",
+      "sha256": "0d57a40237ce82f3e8d39464ce0bda0348504454c0eb79e335e9d87259bd2d5f",
+      "size": 1068
+    },
+    "geometry/summary.json": {
+      "derived_from": "geometry/strongarm_LVS_CLEAN_2026-07-10_10h44m1783694640.gds",
+      "sha256": "9e8ebd9adfc721075ddce65435761987be69963add06b83a65a2af9721dde4b7",
+      "size": 3893
+    },
+    "preview/detail.svg": {
+      "derived_from": "geometry/strongarm_LVS_CLEAN_2026-07-10_10h44m1783694640.gds",
+      "sha256": "8d5734d4be42b6acb8284723754dcf2eb667c5672e920a973d230a8303e7b2b3",
+      "size": 9130
+    },
+    "preview/devices.svg": {
+      "derived_from": "geometry/strongarm_LVS_CLEAN_2026-07-10_10h44m1783694640.gds",
+      "sha256": "9cee9819a38fc700f75e8f0c0ca44a9c349ad5e3da8b19f38660de127a5e6ea3",
+      "size": 6920
+    },
+    "preview/full.svg": {
+      "derived_from": "geometry/strongarm_LVS_CLEAN_2026-07-10_10h44m1783694640.gds",
+      "sha256": "35d4b652685de7cebb949510ab189e167c315ee0a3a5b86e2ed5fd50cec1beb3",
+      "size": 18574
+    },
+    "preview/routing.svg": {
+      "derived_from": "geometry/strongarm_LVS_CLEAN_2026-07-10_10h44m1783694640.gds",
+      "sha256": "a4c9f53d7bb859ad0d36b5a5c7209767e98f59afa7f4e5d20b5a560b349a5d24",
+      "size": 12724
+    }
+  }
+}

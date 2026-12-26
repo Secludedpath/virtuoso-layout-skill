@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "id": "CM-001",
+  "revision": "v001",
+  "title": "NMOS 电流镜",
+  "status": "geometry_verified",
+  "source": {
+    "repository": "naveenrnq/inside-silicon-analog-layout",
+    "commit": "da491d05f13d38f0354a5159cfef712bd63fc389",
+    "license": "Apache-2.0",
+    "license_file": "source/LICENSE",
+    "link": "https://github.com/naveenrnq/inside-silicon-analog-layout/commit/da491d05f13d38f0354a5159cfef712bd63fc389",
+    "layer_reference": "https://github.com/fossi-foundation/skywater-pdk/blob/e8fc249dc5d0a56a0cac5f04ecf618b2f634e9a7/docs/rules/gds_layers.csv",
+    "additional_links": [
+      {
+        "label": "版图生成器",
+        "url": "https://github.com/naveenrnq/inside-silicon-analog-layout/blob/da491d05f13d38f0354a5159cfef712bd63fc389/flows/02_current_mirror.py"
+      },
+      {
+        "label": "排列与验证摘要",
+        "url": "https://github.com/naveenrnq/inside-silicon-analog-layout/blob/da491d05f13d38f0354a5159cfef712bd63fc389/flows/out/02_current_mirror/results.json"
+      },
+      {
+        "label": "Magic DRC 日志",
+        "url": "https://github.com/naveenrnq/inside-silicon-analog-layout/blob/da491d05f13d38f0354a5159cfef712bd63fc389/flows/out/02_current_mirror/NMIRROR3_drc.log"
+      }
+    ]
+  },
+  "layout": {
+    "top": "NMIRROR3",
+    "format": "GDSII",
+    "path": "geometry/NMIRROR3.gds",
+    "sha256": "cdf3525e422b664cfe9b45261dc3cf3403debb085a8ca7bdb50e058324d50c27",
+    "layer_map": "sky130",
+    "ports": [
+      "IREF",
+      "OUT1",
+      "OUT2",
+      "VSS"
+    ],
+    "span_um": [
+      12.74,
+      5.35
+    ],
+    "metal_layers": [
+      "M1",
+      "M2"
+    ],
+    "focus_xyxy_um": [
+      1.85,
+      -0.35,
+      6.2,
+      4.12
+    ]
+  },
+  "verification": {
+    "readback": "KLayout 0.30.14",
+    "upstream_summary": "上游 Magic 报告 0 项，Netgen 报告唯一匹配。比对参考含两只 dummy，报告也列出器件占位提示。",
+    "local_drc": "not_run",
+    "local_lvs": "not_run",
+    "local_pex": "not_run",
+    "local_simulation": "not_run",
+    "signoff": "unverified"
+  },
+  "files": {
+    "geometry/NMIRROR3.gds": {
+      "upstream": "flows/out/02_current_mirror/NMIRROR3.gds",
+      "blob": "31e40ffcffee072c1fbd819df14c563f36635b1f",
+      "url": "https://github.com/naveenrnq/inside-silicon-analog-layout/blob/da491d05f13d38f0354a5159cfef712bd63fc389/flows/out/02_current_mirror/NMIRROR3.gds",
+      "sha256": "cdf3525e422b664cfe9b45261dc3cf3403debb085a8ca7bdb50e058324d50c27",
+      "size": 24610
+    },
+    "source/mirror3.cdl": {
+      "upstream": "flows/mirror3.cdl",
+      "blob": "8e1757b887804c10072b7508e905c0f6fbe34098",
+      "url": "https://github.com/naveenrnq/inside-silicon-analog-layout/blob/da491d05f13d38f0354a5159cfef712bd63fc389/flows/mirror3.cdl",
+      "sha256": "7bdab4e433f87dca4dadc48090b47fc153cd2bbd9a103b25f9b8387bc7311036",
+      "size": 391
+    },
+    "source/NMIRROR3_lvs.cdl": {
+      "upstream": "flows/out/02_current_mirror/NMIRROR3_lvs.cdl",
+      "blob": "3773d6027063db7e89e97d1b143d71b667de138c",
+      "url": "https://github.com/naveenrnq/inside-silicon-analog-layout/blob/da491d05f13d38f0354a5159cfef712bd63fc389/flows/out/02_current_mirror/NMIRROR3_lvs.cdl",
+      "sha256": "f40f07a021be87f038243df8ee691b99b052ca7eab1e7f2304b8fbe82f703553",
+      "size": 337
+    },
+    "source/NMIRROR3_lvs.spice": {
+      "upstream": "flows/out/02_current_mirror/NMIRROR3_lvs.spice",
+      "blob": "9a7f088b440c8ad51119a62d712733e19c70510b",
+      "url": "https://github.com/naveenrnq/inside-silicon-analog-layout/blob/da491d05f13d38f0354a5159cfef712bd63fc389/flows/out/02_current_mirror/NMIRROR3_lvs.spice",
+      "sha256": "c66ce927196eef5bf78f62f3fdbeebc37c656322b277d5fe3c44a73d5e0a7998",
+      "size": 968
+    },
+    "evidence/NMIRROR3_lvs.rpt": {
+      "upstream": "flows/out/02_current_mirror/NMIRROR3_lvs.rpt",
+      "blob": "6414ba934a0b718a194018b86d91ba405b4633a3",
+      "url": "https://github.com/naveenrnq/inside-silicon-analog-layout/blob/da491d05f13d38f0354a5159cfef712bd63fc389/flows/out/02_current_mirror/NMIRROR3_lvs.rpt",
+      "sha256": "c8044ad7b1bc2808349060d37f036c6ceb69b1f413b7516ffc978e45da4532a4",
+      "size": 2506
+    },
+    "source/NOTICE": {
+      "upstream": "NOTICE",
+      "blob": "7db6d339118f410eabe6b8278ffca0d853664392",
+      "url": "https://github.com/naveenrnq/inside-silicon-analog-layout/blob/da491d05f13d38f0354a5159cfef712bd63fc389/NOTICE",
+      "sha256": "fdfff1744e712379fb780fdd0122db5b9e671862dddfe5abc7c0da38af68cdb9",
+      "size": 182
+    },
+    "source/LICENSE": {
+      "upstream": "LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "url": "https://github.com/naveenrnq/inside-silicon-analog-layout/blob/da491d05f13d38f0354a5159cfef712bd63fc389/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    "geometry/summary.json": {
+      "derived_from": "geometry/NMIRROR3.gds",
+      "sha256": "55316810083f1df42a1bf564ea30602c548e02bd739bdaa1d100ebb50969d65b",
+      "size": 5075
+    },
+    "preview/detail.svg": {
+      "derived_from": "geometry/NMIRROR3.gds",
+      "sha256": "e838146f0a41e6b2eb094a270df85d455e5a608ef00151aa6c4513c60292e8f7",
+      "size": 7679
+    },
+    "preview/devices.svg": {
+      "derived_from": "geometry/NMIRROR3.gds",
+      "sha256": "558f6ed931fcea62933b40ca4d8eab346fd3fd801d8137722bed4beae2322e43",
+      "size": 10736
+    },
+    "preview/full.svg": {
+      "derived_from": "geometry/NMIRROR3.gds",
+      "sha256": "38b8c8ebfa8c25be1be4d2250e74b4c304920cc28ddeb6565ad90e52323a4e33",
+      "size": 18343
+    },
+    "preview/routing.svg": {
+      "derived_from": "geometry/NMIRROR3.gds",
+      "sha256": "4f7847e113fede09d8d29fb4b893d0d4b31ceec8b5f3d1da3987f4c669da2a25",
+      "size": 11211
+    }
+  }
+}

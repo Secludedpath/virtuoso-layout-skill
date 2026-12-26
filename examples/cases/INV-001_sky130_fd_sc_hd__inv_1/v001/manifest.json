@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "INV-001",
+  "revision": "v001",
+  "title": "CMOS 反相器",
+  "status": "geometry_verified",
+  "source": {
+    "repository": "google/skywater-pdk-libs-sky130_fd_sc_hd",
+    "commit": "ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1",
+    "license": "Apache-2.0",
+    "license_file": "source/LICENSE",
+    "link": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/commit/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1",
+    "layer_reference": "https://github.com/fossi-foundation/skywater-pdk/blob/e8fc249dc5d0a56a0cac5f04ecf618b2f634e9a7/docs/rules/gds_layers.csv",
+    "additional_links": []
+  },
+  "layout": {
+    "top": "sky130_fd_sc_hd__inv_1",
+    "format": "GDSII",
+    "path": "geometry/sky130_fd_sc_hd__inv_1.gds",
+    "sha256": "18a9cfa399957c7c7b5fc75175e03fc921d56ecc6b8de8fae34ba301bb7914c4",
+    "layer_map": "sky130",
+    "ports": [
+      "A",
+      "Y",
+      "VPWR",
+      "VGND",
+      "VPB",
+      "VNB"
+    ],
+    "span_um": [
+      1.76,
+      3.2
+    ],
+    "metal_layers": [
+      "M1"
+    ],
+    "focus_xyxy_um": [
+      0.06,
+      0.72,
+      1.3,
+      1.96
+    ]
+  },
+  "verification": {
+    "readback": "KLayout 0.30.14",
+    "upstream_summary": "标准单元发布数据。未附此快照的 DRC、LVS 或寄生提取报告。",
+    "local_drc": "not_run",
+    "local_lvs": "not_run",
+    "local_pex": "not_run",
+    "local_simulation": "not_run",
+    "signoff": "unverified"
+  },
+  "files": {
+    "geometry/sky130_fd_sc_hd__inv_1.gds": {
+      "upstream": "cells/inv/sky130_fd_sc_hd__inv_1.gds",
+      "blob": "82fa94b6a670b2660ae29ba89c38ab7bb2529245",
+      "url": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/blob/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/cells/inv/sky130_fd_sc_hd__inv_1.gds",
+      "sha256": "18a9cfa399957c7c7b5fc75175e03fc921d56ecc6b8de8fae34ba301bb7914c4",
+      "size": 3632
+    },
+    "source/sky130_fd_sc_hd__inv_1.spice": {
+      "upstream": "cells/inv/sky130_fd_sc_hd__inv_1.spice",
+      "blob": "97f46d97e149159f705f09317dc5f948e332993d",
+      "url": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/blob/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/cells/inv/sky130_fd_sc_hd__inv_1.spice",
+      "sha256": "1099e3641c46d241852db47974540b3ad161e20e01b74f2fd5cc152627011909",
+      "size": 813
+    },
+    "source/sky130_fd_sc_hd__inv_1.cdl": {
+      "upstream": "cells/inv/sky130_fd_sc_hd__inv_1.cdl",
+      "blob": "a5554aed0b435acb4cea1a1a85c5a5187b7e1a9e",
+      "url": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/blob/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/cells/inv/sky130_fd_sc_hd__inv_1.cdl",
+      "sha256": "bc28a91411253180800c07f4933bd656ee691fd284a5840c12a86366da299441",
+      "size": 1003
+    },
+    "source/sky130_fd_sc_hd__inv_1.lef": {
+      "upstream": "cells/inv/sky130_fd_sc_hd__inv_1.lef",
+      "blob": "79703b337be3ffa34b27160f32ff4131a8938762",
+      "url": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/blob/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/cells/inv/sky130_fd_sc_hd__inv_1.lef",
+      "sha256": "271694f8d1223b72fd14af21c5666b28649c39083d60e9525b208a7fa3cef5ea",
+      "size": 1979
+    },
+    "source/LICENSE": {
+      "upstream": "LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "url": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/blob/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    "geometry/summary.json": {
+      "derived_from": "geometry/sky130_fd_sc_hd__inv_1.gds",
+      "sha256": "b8ac8a1fcdd779be4bd3c158cdb083575d746f1b28bfb6e067d0363ad4aca741",
+      "size": 5700
+    },
+    "preview/detail.svg": {
+      "derived_from": "geometry/sky130_fd_sc_hd__inv_1.gds",
+      "sha256": "2b1dcc106a1677d1586ca417bb167d338dde82d250be6cd01aba5277705863cd",
+      "size": 4396
+    },
+    "preview/devices.svg": {
+      "derived_from": "geometry/sky130_fd_sc_hd__inv_1.gds",
+      "sha256": "3c7ff0fecae53075df268496146fd59ca98f8adc90a25c38e35819dfa83b2a29",
+      "size": 2909
+    },
+    "preview/full.svg": {
+      "derived_from": "geometry/sky130_fd_sc_hd__inv_1.gds",
+      "sha256": "f6e71cfa6d6331faec711dac49ab8aaf4f2ec2409620746e600523eba9160fcf",
+      "size": 7267
+    },
+    "preview/routing.svg": {
+      "derived_from": "geometry/sky130_fd_sc_hd__inv_1.gds",
+      "sha256": "c50290592c9da0638ece5aa4376bd1748c16eb3adb1191ba8b5284072b690712",
+      "size": 4717
+    }
+  }
+}

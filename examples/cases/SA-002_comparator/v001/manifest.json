@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "SA-002",
+  "revision": "v001",
+  "title": "StrongARM 与输出保持级",
+  "status": "geometry_verified",
+  "source": {
+    "repository": "SanskaarUndale21/sar10-cdac-sky130",
+    "commit": "88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d",
+    "license": "Apache-2.0",
+    "license_file": "source/LICENSE",
+    "link": "https://github.com/SanskaarUndale21/sar10-cdac-sky130/commit/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d",
+    "layer_reference": "https://github.com/fossi-foundation/skywater-pdk/blob/e8fc249dc5d0a56a0cac5f04ecf618b2f634e9a7/docs/rules/gds_layers.csv",
+    "additional_links": [
+      {
+        "label": "版图生成器",
+        "url": "https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/layout/comparator_layout.py"
+      },
+      {
+        "label": "通道实现",
+        "url": "https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/layout/rowcell.py"
+      },
+      {
+        "label": "原生 Magic 顶层",
+        "url": "https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/layout/comparator/comparator.mag"
+      },
+      {
+        "label": "项目验证说明",
+        "url": "https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/docs/verification.md"
+      },
+      {
+        "label": "空白 DRC 输出",
+        "url": "https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/layout/comparator/drc.txt"
+      }
+    ]
+  },
+  "layout": {
+    "top": "comparator",
+    "format": "GDSII",
+    "path": "geometry/comparator.gds",
+    "sha256": "70f53ab33ad897b5be897b786ba161072085538820b4adfa2cd836418f9ebaa3",
+    "layer_map": "sky130",
+    "ports": [
+      "inp",
+      "inn",
+      "clk",
+      "q",
+      "qb",
+      "vdd",
+      "vss"
+    ],
+    "span_um": [
+      110.4,
+      32.705
+    ],
+    "metal_layers": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ],
+    "focus_xyxy_um": [
+      -0.4,
+      12.09,
+      45.1,
+      24
+    ]
+  },
+  "verification": {
+    "readback": "KLayout 0.30.14",
+    "upstream_summary": "上游 Netgen 记录唯一匹配。有电容网表，缺完整线阻。上游 DRC 声明与空白输出分开记录，失调统计样本为 0。",
+    "local_drc": "not_run",
+    "local_lvs": "not_run",
+    "local_pex": "not_run",
+    "local_simulation": "not_run",
+    "signoff": "unverified"
+  },
+  "files": {
+    "geometry/comparator.gds": {
+      "upstream": "layout/comparator/comparator.gds",
+      "blob": "926339c6237a70104a41d7b210e6bfba6843a2dd",
+      "url": "https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/layout/comparator/comparator.gds",
+      "sha256": "70f53ab33ad897b5be897b786ba161072085538820b4adfa2cd836418f9ebaa3",
+      "size": 147538
+    },
+    "source/comparator.spice": {
+      "upstream": "spice/comparator.spice",
+      "blob": "bd478ecc2159bf1659e0de45fbf60446a7d78874",
+      "url": "https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/spice/comparator.spice",
+      "sha256": "2b0fbc53e58b448b1f499ed73fecac6d3467e5cf2c89cb949221ba5d3f1e09f4",
+      "size": 2328
+    },
+    "source/comparator.lay.spice": {
+      "upstream": "layout/comparator/comparator.lay.spice",
+      "blob": "ad5e89265d5e9f812558e96af5bbdee22773b76c",
+      "url": "https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/layout/comparator/comparator.lay.spice",
+      "sha256": "7c1c17dd70465bc31e7d11bb569991c0449aa9bda97ba157ade8a500276e324e",
+      "size": 2538
+    },
+    "source/comparator_pex.spice": {
+      "upstream": "layout/pex/comparator_pex.spice",
+      "blob": "35950f8afe2626825d41d179b3e681099bf57b52",
+      "url": "https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/layout/pex/comparator_pex.spice",
+      "sha256": "a50d42f2558e42e9435cb5b7d994449b105e719ce6006ebb9c38148cff1cc907",
+      "size": 6267
+    },
+    "evidence/lvs.txt": {
+      "upstream": "layout/comparator/lvs.txt",
+      "blob": "8de47b71f0e1d62393967d2ef2acac0405484f55",
+      "url": "https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/layout/comparator/lvs.txt",
+      "sha256": "84c342427c575bb7f39ce362a3c641b40be1331000d5c1dd4c0fb1f0b02bf171",
+      "size": 4576
+    },
+    "evidence/comparator_summary_postlayout.txt": {
+      "upstream": "results/comparator/comparator_summary_postlayout.txt",
+      "blob": "97fb94322bd7effe56b4e85c3255a4cce3b3c2d1",
+      "url": "https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/results/comparator/comparator_summary_postlayout.txt",
+      "sha256": "31724d4d15b87a6709d36c18e614cf1586ad5649cc63fa20d1f289a8317f0cc7",
+      "size": 449
+    },
+    "source/LICENSE": {
+      "upstream": "LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "url": "https://github.com/SanskaarUndale21/sar10-cdac-sky130/blob/88f57ad010ea1d8a1f4e9dab260b0e2f4c73910d/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    "geometry/summary.json": {
+      "derived_from": "geometry/comparator.gds",
+      "sha256": "b6d730f285f8d66abe75cc66989605c50eea3af70baa0e5688d557a8d2520495",
+      "size": 7595
+    },
+    "preview/detail.svg": {
+      "derived_from": "geometry/comparator.gds",
+      "sha256": "9a9dc8957403379c1fe7f0fd54c2ed636c7c13b8998068c65b6b0af65bb558ea",
+      "size": 10573
+    },
+    "preview/devices.svg": {
+      "derived_from": "geometry/comparator.gds",
+      "sha256": "054e9b7395fee7bf19ebd22d84d6715dc612016e5eec878b553115e83132039a",
+      "size": 55854
+    },
+    "preview/full.svg": {
+      "derived_from": "geometry/comparator.gds",
+      "sha256": "79342a0de48989012156938d9303734ad9a52d0ff33538aee9bef9666f7ffd25",
+      "size": 149869
+    },
+    "preview/routing.svg": {
+      "derived_from": "geometry/comparator.gds",
+      "sha256": "9b6ada24a84a408677b3167bb573e8d6a90ad55ffce4d654963a038ebdab7f8a",
+      "size": 95083
+    }
+  }
+}

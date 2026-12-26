@@ -1,0 +1,2 @@
+# Optional for GDS comparisons and the full test suite.
+klayout==0.30.14
