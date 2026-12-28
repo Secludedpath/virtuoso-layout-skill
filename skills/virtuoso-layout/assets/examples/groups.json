@@ -1,0 +1,18 @@
+{
+  "pairs": {
+    "row": {
+      "A": [[-3, 0, 1], [3, 0, 1]],
+      "B": [[-1, 0, 1], [1, 0, 1]]
+    },
+    "diagonal": {
+      "A": [[-1, 1, 1], [1, -1, 1]],
+      "B": [[1, 1, 1], [-1, -1, 1]]
+    }
+  },
+  "stripes": {
+    "one_end": {"span_um": [0, 12], "connected_um": [0]},
+    "clustered": {"span_um": [0, 12], "connected_um": [1, 2]},
+    "two_ends": {"span_um": [0, 12], "connected_um": [0, 12]},
+    "distributed": {"span_um": [0, 12], "connected_um": [3, 9]}
+  }
+}

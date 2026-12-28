@@ -1,0 +1,23 @@
+{
+  "tech": "REPLACE_TECH",
+  "device": "REPLACE_NMOS",
+  "model": "REPLACE_MODEL",
+  "metal": "M1",
+  "isolation": "REPLACE_IMPLANT",
+  "min_isolation_um": null,
+  "map": "REPLACE_STREAM_MAP",
+  "grid_um": null,
+  "gap_um": null,
+  "guard": {
+    "active": "REPLACE_ACTIVE",
+    "implant": "REPLACE_TAP_IMPLANT",
+    "contact": "REPLACE_CUT",
+    "active_width": null,
+    "metal_width": null,
+    "implant_extension": null,
+    "cut_size": null,
+    "pitch": null,
+    "clearance": null
+  },
+  "chip_context": []
+}

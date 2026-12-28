@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "schematic": {
+    "top": "DEMO",
+    "sha256": "83843210b3bbb33f5cea72b88df78afdd5aeddf0816a1402180d1f73843d3418",
+    "ports": [
+      "VDDA",
+      "VSS",
+      "OUT",
+      "FB",
+      "REF"
+    ],
+    "intent_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "devices": {
+    "XIN/M1": {
+      "kind": "M",
+      "model": "NM",
+      "units": 4,
+      "pins": {
+        "D": "DRIVE",
+        "G": "FB",
+        "S": "T",
+        "B": "VSS"
+      },
+      "params": {
+        "w": "2u",
+        "l": "0.5u",
+        "m": "4"
+      },
+      "block": "AMP"
+    },
+    "XIN/M2": {
+      "kind": "M",
+      "model": "NM",
+      "units": 4,
+      "pins": {
+        "D": "Y",
+        "G": "REF",
+        "S": "T",
+        "B": "VSS"
+      },
+      "params": {
+        "w": "2u",
+        "l": "0.5u",
+        "m": "4"
+      },
+      "block": "AMP"
+    },
+    "MB": {
+      "kind": "M",
+      "model": "NM",
+      "units": 1,
+      "pins": {
+        "D": "T",
+        "G": "Y",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {
+        "w": "1u",
+        "l": "0.5u"
+      },
+      "block": "AMP"
+    },
+    "MP": {
+      "kind": "M",
+      "model": "PM",
+      "units": 8,
+      "pins": {
+        "D": "OUT",
+        "G": "DRIVE",
+        "S": "VDDA",
+        "B": "VDDA"
+      },
+      "params": {
+        "w": "16u",
+        "l": "0.5u",
+        "m": "8"
+      },
+      "block": "PASS"
+    }
+  },
+  "nets": {
+    "VDDA": {
+      "endpoints": [
+        "MP.B",
+        "MP.S"
+      ],
+      "class": "power",
+      "layers": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "channel": "bus",
+      "tracks": 1,
+      "return": "VSS",
+      "evidence": "Synthetic 5 mA dedicated bus"
+    },
+    "VSS": {
+      "endpoints": [
+        "MB.B",
+        "MB.S",
+        "XIN/M1.B",
+        "XIN/M2.B"
+      ],
+      "class": "ground",
+      "layers": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "channel": "bus",
+      "tracks": 1,
+      "return": "VDDA",
+      "evidence": "Synthetic 5 mA dedicated bus"
+    },
+    "OUT": {
+      "class": "signal",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "bus",
+      "tracks": 2,
+      "endpoints": [
+        "MP.D"
+      ]
+    },
+    "FB": {
+      "endpoints": [
+        "XIN/M1.G"
+      ],
+      "class": "sensitive",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "quiet",
+      "tracks": 1,
+      "R_ohm_max": 50,
+      "C_fF_max": 20
+    },
+    "REF": {
+      "endpoints": [
+        "XIN/M2.G"
+      ],
+      "class": "sensitive",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "quiet",
+      "tracks": 1,
+      "R_ohm_max": 50,
+      "C_fF_max": 20
+    },
+    "DRIVE": {
+      "endpoints": [
+        "MP.G",
+        "XIN/M1.D"
+      ],
+      "class": "sensitive",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "quiet",
+      "tracks": 1,
+      "R_ohm_max": 50,
+      "C_fF_max": 20
+    },
+    "T": {
+      "endpoints": [
+        "MB.D",
+        "XIN/M1.S",
+        "XIN/M2.S"
+      ],
+      "class": "signal",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "quiet",
+      "tracks": 1
+    },
+    "Y": {
+      "endpoints": [
+        "MB.G",
+        "XIN/M2.D"
+      ],
+      "class": "signal",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "quiet",
+      "tracks": 1
+    }
+  },
+  "channels": {
+    "quiet": {
+      "width": 4,
+      "pitch": 0.8
+    },
+    "bus": {
+      "width": 10,
+      "pitch": 2
+    }
+  },
+  "alternatives": [
+    {
+      "name": "side",
+      "chosen": true
+    },
+    {
+      "name": "stack",
+      "chosen": false,
+      "blocks": {
+        "AMP": [
+          0,
+          0,
+          100,
+          48
+        ],
+        "PASS": [
+          0,
+          48,
+          100,
+          80
+        ]
+      },
+      "rejected_because": "Longer gate drive to east port"
+    }
+  ],
+  "frame": [
+    100,
+    80
+  ],
+  "blocks": {
+    "AMP": [
+      0,
+      0,
+      60,
+      80
+    ],
+    "PASS": [
+      60,
+      0,
+      100,
+      80
+    ]
+  },
+  "limits": {
+    "aspect": 2.0,
+    "gap_frac": 0.08,
+    "rms_ratio": 1.5,
+    "centroid_um": 0.5,
+    "signal_max_layer": 2
+  },
+  "match": {
+    "pair:XIN/M1|XIN/M2": {
+      "members": [
+        "XIN/M1",
+        "XIN/M2"
+      ],
+      "rows": [
+        "ABBA",
+        "BAAB"
+      ],
+      "pitch_um": [
+        4,
+        6
+      ]
+    }
+  },
+  "collect": {
+    "MP.D": {
+      "device": "MP",
+      "pin": "D",
+      "net": "OUT",
+      "finger_um": 16,
+      "taps_um": [
+        2,
+        6,
+        10,
+        14
+      ],
+      "limit_um": 3
+    },
+    "MP.S": {
+      "device": "MP",
+      "pin": "S",
+      "net": "VDDA",
+      "finger_um": 16,
+      "taps_um": [
+        2,
+        6,
+        10,
+        14
+      ],
+      "limit_um": 3
+    }
+  }
+}

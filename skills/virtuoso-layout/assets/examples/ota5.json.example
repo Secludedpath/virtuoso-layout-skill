@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "schematic": {
+    "top": "OTA5",
+    "sha256": "88be0e44337dc471a86ccfce20e9bc79b308da62f6017b4881fc706fd5060343",
+    "ports": [
+      "INP",
+      "INN",
+      "BIAS",
+      "OUT",
+      "VDD",
+      "VSS"
+    ],
+    "intent_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "devices": {
+    "M1": {
+      "kind": "M",
+      "model": "N",
+      "units": 4,
+      "pins": {
+        "D": "NREF",
+        "G": "INP",
+        "S": "T",
+        "B": "VSS"
+      },
+      "params": {
+        "w": "2u",
+        "l": "0.5u",
+        "m": "4"
+      },
+      "block": "input"
+    },
+    "M2": {
+      "kind": "M",
+      "model": "N",
+      "units": 4,
+      "pins": {
+        "D": "OUT",
+        "G": "INN",
+        "S": "T",
+        "B": "VSS"
+      },
+      "params": {
+        "w": "2u",
+        "l": "500n",
+        "m": "4"
+      },
+      "block": "input"
+    },
+    "M3": {
+      "kind": "M",
+      "model": "P",
+      "units": 4,
+      "pins": {
+        "D": "NREF",
+        "G": "NREF",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "w": "4u",
+        "l": "0.5u",
+        "m": "4"
+      },
+      "block": "load"
+    },
+    "M4": {
+      "kind": "M",
+      "model": "P",
+      "units": 4,
+      "pins": {
+        "D": "OUT",
+        "G": "NREF",
+        "S": "VDD",
+        "B": "VDD"
+      },
+      "params": {
+        "w": "4u",
+        "l": "0.5u",
+        "m": "4"
+      },
+      "block": "load"
+    },
+    "M5": {
+      "kind": "M",
+      "model": "N",
+      "units": 4,
+      "pins": {
+        "D": "T",
+        "G": "BIAS",
+        "S": "VSS",
+        "B": "VSS"
+      },
+      "params": {
+        "w": "3u",
+        "l": "1u",
+        "m": "4"
+      },
+      "block": "tail"
+    }
+  },
+  "nets": {
+    "INP": {
+      "endpoints": [
+        "M1.G"
+      ],
+      "class": "sensitive",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "inputs",
+      "tracks": 1,
+      "R_ohm_max": 25,
+      "C_fF_max": 12
+    },
+    "INN": {
+      "endpoints": [
+        "M2.G"
+      ],
+      "class": "sensitive",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "inputs",
+      "tracks": 1,
+      "R_ohm_max": 25,
+      "C_fF_max": 12
+    },
+    "BIAS": {
+      "endpoints": [
+        "M5.G"
+      ],
+      "class": "bias",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "core",
+      "tracks": 1
+    },
+    "OUT": {
+      "endpoints": [
+        "M2.D",
+        "M4.D"
+      ],
+      "class": "signal",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "core",
+      "tracks": 1
+    },
+    "VDD": {
+      "endpoints": [
+        "M3.B",
+        "M3.S",
+        "M4.B",
+        "M4.S"
+      ],
+      "class": "power",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "rails",
+      "tracks": 1,
+      "return": "VSS"
+    },
+    "VSS": {
+      "endpoints": [
+        "M1.B",
+        "M2.B",
+        "M5.B",
+        "M5.S"
+      ],
+      "class": "ground",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "rails",
+      "tracks": 1,
+      "return": "VDD"
+    },
+    "NREF": {
+      "endpoints": [
+        "M1.D",
+        "M3.D",
+        "M3.G",
+        "M4.G"
+      ],
+      "class": "sensitive",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "core",
+      "tracks": 1,
+      "R_ohm_max": 25,
+      "C_fF_max": 12
+    },
+    "T": {
+      "endpoints": [
+        "M1.S",
+        "M2.S",
+        "M5.D"
+      ],
+      "class": "signal",
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "channel": "core",
+      "tracks": 1
+    }
+  },
+  "channels": {
+    "inputs": {
+      "width": 1,
+      "pitch": 0.5
+    },
+    "core": {
+      "width": 2,
+      "pitch": 0.5
+    },
+    "rails": {
+      "width": 1,
+      "pitch": 0.5
+    }
+  },
+  "alternatives": [
+    {
+      "name": "stacked",
+      "chosen": true
+    },
+    {
+      "name": "side",
+      "chosen": false,
+      "blocks": {
+        "tail": [
+          0,
+          0,
+          6,
+          30
+        ],
+        "input": [
+          7,
+          0,
+          18,
+          30
+        ],
+        "load": [
+          19,
+          0,
+          30,
+          30
+        ]
+      },
+      "rejected_because": "Longer connection from tail to fixed lower supply rail"
+    }
+  ],
+  "frame": [
+    30,
+    30
+  ],
+  "blocks": {
+    "tail": [
+      0,
+      0,
+      30,
+      8
+    ],
+    "input": [
+      0,
+      9,
+      30,
+      19
+    ],
+    "load": [
+      0,
+      20,
+      30,
+      30
+    ]
+  },
+  "limits": {
+    "aspect": 2.0,
+    "gap_frac": 0.08,
+    "rms_ratio": 1.5,
+    "centroid_um": 0.5,
+    "signal_max_layer": 2
+  },
+  "match": {
+    "pair:M1|M2": {
+      "members": [
+        "M1",
+        "M2"
+      ],
+      "rows": [
+        "ABBA",
+        "BAAB"
+      ],
+      "pitch_um": [
+        4,
+        3
+      ]
+    },
+    "mirror:M3|M4": {
+      "members": [
+        "M3",
+        "M4"
+      ],
+      "rows": [
+        "ABBA",
+        "BAAB"
+      ],
+      "pitch_um": [
+        4,
+        3
+      ]
+    }
+  },
+  "collect": {
+    "M4.D": {
+      "device": "M4",
+      "pin": "D",
+      "net": "OUT",
+      "finger_um": 4,
+      "taps_um": [
+        1,
+        3
+      ],
+      "limit_um": 1.25
+    },
+    "M4.S": {
+      "device": "M4",
+      "pin": "S",
+      "net": "VDD",
+      "finger_um": 4,
+      "taps_um": [
+        1,
+        3
+      ],
+      "limit_um": 1.25
+    }
+  }
+}

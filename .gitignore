@@ -58,6 +58,7 @@ si.env
 !skills/virtuoso-layout/assets/examples/base.csv
 !skills/virtuoso-layout/assets/examples/trial.csv
 *.json
+!/skills/virtuoso-layout/assets/examples/groups.json
 pdk/
 PDK/
 run/

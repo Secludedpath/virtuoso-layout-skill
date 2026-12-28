@@ -2,7 +2,26 @@
 
 面向已经能在 Cadence Virtuoso 中打开原理图、拥有工艺设计套件（PDK），但第一次做模拟 IC 版图的人。目标是让你选中原理图，用一句话生成能在 Virtuoso 中继续编辑的版图，再逐项检查它离流片还差什么。
 
-**当前进度**　仓库包含 Agent 操作指南、检查模板、三个离线工具和四类电路的五份开源 GDS。原生读写依赖你已配置的 Virtuoso 接口。自动识别工艺、从原理图生成完整候选版图及自动修复仍在规划中。首个计划支持的电路是两管电流镜。
+**当前可运行的例子**　两只同型号、等尺寸、单指单倍的四端 NMOS 组成 1∶1 电流镜。已在一套 180 nm 工程中实测从已有原理图生成原生可编辑版图、导出 GDS、DRC、LVS、xRC 和 Spectre 前后仿。完整规则仍有芯片边界及密度结果，未签核。其他电路保留设计指南与离线工具。
+
+### 先试一次快速回归
+
+没有 Virtuoso 也可以从仓库根目录运行 15 个合成用例，检查基础器件走线、五管 OTA 规划和抽象 LDO 接口。使用 Python 3.10+，建议在独立虚拟环境运行。
+
+```sh
+python -m pip install -r requirements-gds.txt
+python skills/virtuoso-layout/scripts/quick_regression.py --out run/quick01
+```
+
+打开 `run/quick01/results.json` 和 5 张 SVG。PASS 表示行为符合预期，包括成功拦截跨管、越层和规划漏项。重复执行请换新输出目录，或省略 `--out`。这些测试不需要访问私有设计。[查看测试范围和实画方法](skills/virtuoso-layout/references/regression.md) · [五管 OTA 示例网表](skills/virtuoso-layout/assets/examples/ota5.cdl.example) · [完整计划](skills/virtuoso-layout/assets/examples/ota5.json.example)
+
+### 让 Agent 画第一张版图
+
+安装下方技能并让工程维护者完成一次[站点配置与自检](skills/virtuoso-layout/references/mirror.md)。在 Virtuoso 保存原理图，用实际工艺与单元名替换下面的示例。
+
+> 请用 $virtuoso-layout 把 myLib / myMirror / schematic 画成一份可编辑版图，使用 myTech 工艺，不覆盖原图，完成后告诉我在哪打开。
+
+若 Agent 能核实当前窗口，也可以直接说“帮我用 myTech 工艺画这个原理图的版图”。只有库名或窗口不确定时才补充对象信息。尚无原理图可以说“在独立库演示两管电流镜，跑到 LVS”。脚本不会安装 Cadence 或下载商用工艺包。
 
 **[从第一张版图到流片的路线图](ROADMAP.md)** · [技能入口](skills/virtuoso-layout/SKILL.md) · [离线示例](skills/virtuoso-layout/references/offline.md) · [交付模板](skills/virtuoso-layout/assets/review.md)
 
@@ -48,9 +67,34 @@
 
 ## 怎么避免随意绕线和滥用高层金属
 
-每根线在动手前都要能说清从哪里到哪里、经过哪些层、在哪里换层、电流怎么返回。普通小单元优先在 M1/M2 解决。通道堵了先调整器件位置与引出方向。高层端口、供电和电容极板等专用连接只在有依据的网络和区域使用。
+每根线在动手前都要能说清从哪里到哪里、经过哪些层、在哪里换层、电流怎么返回。普通小单元优先在 M1/M2 解决。任何层都不能借道跨越无关器件。通道堵了先调整器件位置与引出方向。高层端口、供电和电容极板等专用连接只在有依据的网络和区域使用。
 
 交付时检查全图是否整齐、局部是否干净，再逐层追踪信号和回流。对照实际寄生，避免两边看起来一样却接到了不同的电气环境。[布线约束](skills/virtuoso-layout/references/routing.md)规定如何取舍。[GDS 比较工具](skills/virtuoso-layout/references/offline.md)可限定改动层和坐标窗口。它能拦截越界的多边形变化，仍需逐网核对连接与性能。
+
+## 没有参考版图时怎么自检
+
+在相同接口条件下试排，先验证最难接的支路，再复制单元。从仓库根目录运行下面的[合成算例](skills/virtuoso-layout/references/offline.md)，只需要 Python 3.10+。
+
+```sh
+python skills/virtuoso-layout/scripts/group_audit.py skills/virtuoso-layout/assets/examples/groups.json --out run/groups
+```
+
+打开 `run/groups/groups.json`。单排 ABBA 的两组质心重合，横向分布仍相差 2 µm。两处换层点沿同一根直条分散后，最远汇流距离从 10 降至 3 µm。真实设计需要提供有效单元坐标和已核实的落点，另查隔离、连通、压降与寄生。
+
+## 从原理图网表生成并核对计划
+
+从保存版原理图导出独立的 CDL。用 [规划检查器](skills/virtuoso-layout/references/gates.md) 生成 `plan.json`，补全通道、预算、两套布局和代表单元，再用同一份原始网表核查。已有旧计划可用 `--migrate old-plan.json` 代替 `--init`，生成新草案。每次输出使用新目录。
+
+```sh
+python skills/virtuoso-layout/scripts/plan_gate.py --init --cdl source.cdl --top TOP --out run/draft
+python skills/virtuoso-layout/scripts/plan_gate.py run/draft/plan.json --cdl source.cdl --top TOP --out run/check01
+```
+
+也可以在仓库根目录直接验证附带的合成算例，无需安装 Virtuoso 或 KLayout。
+
+```sh
+python skills/virtuoso-layout/scripts/plan_gate.py skills/virtuoso-layout/assets/examples/plan.json.example --cdl skills/virtuoso-layout/assets/examples/plan.cdl.example --top DEMO
+```
 
 ## 可选练习 · 用一分钟比较两版电容
 

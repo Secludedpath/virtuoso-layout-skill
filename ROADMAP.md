@@ -2,6 +2,10 @@
 
 [返回使用指南](README.md) · [查看当前验证方法](skills/virtuoso-layout/references/verification.md)
 
+**已完成的实测**　[两管电流镜入口](skills/virtuoso-layout/references/mirror.md)支持本机和 SSH。已用同一套 180 nm 工艺从空白任务库及已有原理图分别生成候选，重开核对 PCell，并跑过 Calibre 和 Spectre。改名、交换支路、尺寸变化以及开路、短路、间距故障均有实机回归。包括芯片环境在内的完整 DRC 未清零，提取警告仍待复核。尚缺跨站点验收、任意规则的自动修复、更多器件映射和独立签核。
+
+**回归范围**　已提供[离线快速回归](skills/virtuoso-layout/references/regression.md)、从独立 CDL 生成并核对的 plan.json v1 及实形越层、禁穿检查。接下来需要跨站点验证宏接口映射和大模块连通，并用相同输入对比新 Agent 独立生成的结果。
+
 本文描述开发计划。首版服务于已经有 Virtuoso、获授权的工艺设计套件（PDK）和一张能打开的原理图，尚未独立画过版图的用户。优先交付一个新手能亲手复现、能打开检查、改坏后能退回的完整例子。
 
 ## 新手应该经历什么
@@ -51,7 +55,7 @@
 
 ## 按什么顺序实现
 
-当前仓库提供[原生操作指南](skills/virtuoso-layout/references/native.md)、[分区与阵列规划](skills/virtuoso-layout/references/floorplan.md)、[版图方法](skills/virtuoso-layout/references/drawing.md)、[任务记录](skills/virtuoso-layout/assets/review.md)及[三支离线脚本](skills/virtuoso-layout/references/offline.md)。以下里程碑都需要新增实现或真实工程验证。按可复测的结果推进。
+当前仓库提供[原生操作指南](skills/virtuoso-layout/references/native.md)、[分区与阵列规划](skills/virtuoso-layout/references/floorplan.md)、[版图方法](skills/virtuoso-layout/references/drawing.md)、[任务记录](skills/virtuoso-layout/assets/review.md)及[三支离线脚本](skills/virtuoso-layout/references/offline.md)。下表列出各阶段完整的验收目标，单套工艺的进展见页首。按可复测的结果推进。
 
 | 阶段 | 开发工作 | 进入下一阶段的条件 |
 |---|---|---|

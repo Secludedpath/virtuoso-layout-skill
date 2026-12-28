@@ -1,0 +1,8 @@
+* Synthetic five-transistor OTA for planning only. Generic models, no PDK.
+.SUBCKT OTA5 INP INN BIAS OUT VDD VSS
+M1 NREF INP T VSS N W=2u L=0.5u M=4
+M2 OUT INN T VSS N W=2u L=500n M=4
+M3 NREF NREF VDD VDD P W=4u L=0.5u M=4
+M4 OUT NREF VDD VDD P W=4u L=0.5u M=4
+M5 T BIAS VSS VSS N W=3u L=1u M=4
+.ENDS OTA5
