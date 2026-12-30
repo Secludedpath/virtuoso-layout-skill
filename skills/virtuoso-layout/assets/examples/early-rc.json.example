@@ -1,0 +1,22 @@
+{
+  "basis": "Synthetic OTA5 teaching example only. No foundry coefficients.",
+  "layers": {
+    "M1": {"sheet_ohm": 0.044, "ground_fF_per_um": 0.039, "parallel_fF": 0.003},
+    "M2": {"sheet_ohm": 0.028, "ground_fF_per_um": 0.035, "parallel_fF": 0.002}
+  },
+  "vias": {"M1:M2": {"R_ohm": 0.12, "ground_fF": 0.007}},
+  "cross_fF_per_um2": {"M1:M2": 0.031},
+  "nets": {
+    "INP": {"current_uA": 0.1, "drop_mV_max": 0.01, "sensitivity_uV_per_fF": 0.35, "error_uV_max": 4.2},
+    "INN": {"current_uA": 0.1, "drop_mV_max": 0.01, "sensitivity_uV_per_fF": 0.35, "error_uV_max": 4.2},
+    "BIAS": {"current_uA": 0.1, "drop_mV_max": 0.01},
+    "OUT": {"current_uA": 30, "drop_mV_max": 1.2},
+    "T": {"current_uA": 60, "drop_mV_max": 2.4},
+    "NREF": {"current_uA": 30, "drop_mV_max": 1.2, "sensitivity_uV_per_fF": 0.5, "error_uV_max": 5},
+    "VDD": {"current_uA": 60, "drop_mV_max": 2.4, "loop_drop_mV_max": 4.8},
+    "VSS": {"current_uA": 60, "drop_mV_max": 2.4}
+  },
+  "pairs": {
+    "input": {"nets": ["INP", "INN"], "delta_R_ohm_max": 5, "delta_C_fF_max": 2, "delta_neighbor_fF_max": 1}
+  }
+}

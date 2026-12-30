@@ -1,0 +1,5 @@
+* Generic three-port matched 1:1 mirror. Synthetic data only.
+.SUBCKT MIRROR2 IREF OUT VSS
+MA IREF IREF VSS VSS N W=2u L=500n M=4
+MB OUT IREF VSS VSS N W=2u L=0.5u M=4
+.ENDS MIRROR2

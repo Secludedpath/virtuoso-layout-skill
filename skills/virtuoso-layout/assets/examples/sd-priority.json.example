@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "plan_sha256": "9673182e169bdf7ad13e8d5a5891a08912b13cbfc008b87aa0a4eb760ef2225e",
+  "condition": "SYNTHETIC worst simultaneous peak",
+  "endpoints": [
+    "M1.S",
+    "M2.S"
+  ],
+  "units": ["input.0.0", "input.0.1"],
+  "access": "normal",
+  "left_uA": 40,
+  "right_uA": 50,
+  "limits": {
+    "cont_uA": 30,
+    "min_cont": 1,
+    "via12_uA": 100,
+    "min_via12": 1,
+    "R_ohm": 5,
+    "C_fF": 10,
+    "delta_R_ohm": 0.2,
+    "delta_C_fF": 0.5,
+    "drop_uV": 350
+  },
+  "candidates": {
+    "single": {
+      "net": "T",
+      "continuous_od": true,
+      "same_domain": true,
+      "cont_columns": 1,
+      "cont_count": 2,
+      "contacts": [
+        2
+      ],
+      "same_m1": true,
+      "same_m2": true,
+      "via12_count": 1,
+      "via12": [
+        1
+      ],
+      "evidence": "synthetic row and access audit",
+      "capacity_uA": 180,
+      "R_ohm": 3.5,
+      "C_fF": 4,
+      "delta_R_ohm": 0.05,
+      "delta_C_fF": 0.1,
+      "probe": "synthetic compatible row probe",
+      "m1_limit": "synthetic M1 row span exceeds drop budget",
+      "collector_uA": 90
+    },
+    "dual": {
+      "net": "T",
+      "continuous_od": true,
+      "same_domain": true,
+      "cont_columns": 2,
+      "cont_count": 4,
+      "contacts": [
+        2,
+        2
+      ],
+      "same_m1": true,
+      "same_m2": true,
+      "via12_count": 1,
+      "via12": [
+        1
+      ],
+      "evidence": "synthetic row and access audit",
+      "capacity_uA": 180,
+      "R_ohm": 2,
+      "C_fF": 5,
+      "delta_R_ohm": 0.05,
+      "delta_C_fF": 0.1,
+      "probe": "synthetic compatible row probe",
+      "m1_limit": "synthetic M1 row span exceeds drop budget",
+      "collector_uA": 90
+    },
+    "short": {
+      "net": "T",
+      "continuous_od": false,
+      "same_domain": true,
+      "cont_columns": 2,
+      "cont_count": 4,
+      "contacts": [
+        2,
+        2
+      ],
+      "same_m1": true,
+      "same_m2": false,
+      "via12_count": 0,
+      "via12": [],
+      "evidence": "synthetic row and access audit",
+      "capacity_uA": 180,
+      "R_ohm": 3,
+      "C_fF": 6,
+      "delta_R_ohm": 0.05,
+      "delta_C_fF": 0.1
+    },
+    "split": {
+      "net": "T",
+      "continuous_od": false,
+      "same_domain": true,
+      "cont_columns": 2,
+      "cont_count": 4,
+      "contacts": [
+        2,
+        2
+      ],
+      "same_m1": false,
+      "same_m2": true,
+      "via12_count": 2,
+      "via12": [
+        1,
+        1
+      ],
+      "evidence": "synthetic row and access audit",
+      "capacity_uA": 180,
+      "R_ohm": 2.5,
+      "C_fF": 8,
+      "delta_R_ohm": 0.05,
+      "delta_C_fF": 0.1,
+      "m1_limit": "synthetic M1 row span exceeds drop budget",
+      "collector_uA": 90
+    }
+  },
+  "selected": "dual"
+}

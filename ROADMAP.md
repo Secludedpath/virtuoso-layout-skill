@@ -4,6 +4,8 @@
 
 **已完成的实测**　[两管电流镜入口](skills/virtuoso-layout/references/mirror.md)支持本机和 SSH。已用同一套 180 nm 工艺从空白任务库及已有原理图分别生成候选，重开核对 PCell，并跑过 Calibre 和 Spectre。改名、交换支路、尺寸变化以及开路、短路、间距故障均有实机回归。包括芯片环境在内的完整 DRC 未清零，提取警告仍待复核。尚缺跨站点验收、任意规则的自动修复、更多器件映射和独立签核。
 
+**五管 OTA**　从独立 CDL 到[合成试排](skills/virtuoso-layout/references/layout-flow.md)，支持树形与网状电阻估算、GDS 回读、[测量接口和原生编译](skills/virtuoso-layout/references/native-ir.md)。已在一处独立站点试画共享扩散阵列，核对保存版和提取结果。公开工具提供[接触列和引出孔选型](skills/virtuoso-layout/references/sd-priority.md)。接下来需要验证不同供电与信号网络的冗余要求、邻网耦合和跨站点器件映射。实际电流与工艺额定缺失时保留未验收状态。
+
 **回归范围**　已提供[离线快速回归](skills/virtuoso-layout/references/regression.md)、从独立 CDL 生成并核对的 plan.json v1 及实形越层、禁穿检查。接下来需要跨站点验证宏接口映射和大模块连通，并用相同输入对比新 Agent 独立生成的结果。
 
 本文描述开发计划。首版服务于已经有 Virtuoso、获授权的工艺设计套件（PDK）和一张能打开的原理图，尚未独立画过版图的用户。优先交付一个新手能亲手复现、能打开检查、改坏后能退回的完整例子。

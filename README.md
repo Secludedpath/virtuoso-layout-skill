@@ -4,16 +4,35 @@
 
 **当前可运行的例子**　两只同型号、等尺寸、单指单倍的四端 NMOS 组成 1∶1 电流镜。已在一套 180 nm 工程中实测从已有原理图生成原生可编辑版图、导出 GDS、DRC、LVS、xRC 和 Spectre 前后仿。完整规则仍有芯片边界及密度结果，未签核。其他电路保留设计指南与离线工具。
 
+**2026.12.29.6 更新**　[共享源漏连接生成器](skills/virtuoso-layout/references/sd-priority.md)在输出 SKILL 前分别试排单列、双列接触与单孔、双孔引出。它会检查各接缝的载流、压降、失配和寄生预算，并在回读时核对选中的孔位。缺少额定值时默认停止选型。显式启用的几何试验保留 `UNKNOWN` 和 `HOLD`。
+
 ### 先试一次快速回归
 
-没有 Virtuoso 也可以从仓库根目录运行 15 个合成用例，检查基础器件走线、五管 OTA 规划和抽象 LDO 接口。使用 Python 3.10+，建议在独立虚拟环境运行。
+没有 Virtuoso 也可以从仓库根目录运行 44 个合成用例，检查[源漏共享与连接优先级](skills/virtuoso-layout/references/sd-priority.md)、[混合高度试排](skills/virtuoso-layout/references/packing.md)、基础器件走线、五管 OTA 规划和抽象 LDO 接口。使用 Python 3.10+，建议在独立虚拟环境运行。
 
 ```sh
 python -m pip install -r requirements-gds.txt
 python skills/virtuoso-layout/scripts/quick_regression.py --out run/quick01
 ```
 
-打开 `run/quick01/results.json` 和 5 张 SVG。PASS 表示行为符合预期，包括成功拦截跨管、越层和规划漏项。重复执行请换新输出目录，或省略 `--out`。这些测试不需要访问私有设计。[查看测试范围和实画方法](skills/virtuoso-layout/references/regression.md) · [五管 OTA 示例网表](skills/virtuoso-layout/assets/examples/ota5.cdl.example) · [完整计划](skills/virtuoso-layout/assets/examples/ota5.json.example)
+打开 `run/quick01/results.json` 和 5 张 SVG。PASS 表示行为符合预期，包括成功拦截跨管、越层和规划漏项。重复执行请换新输出目录，或省略 `--out`。这些测试不需要访问私有设计。[通道压缩与平行、横跨判定](skills/virtuoso-layout/references/distances.md) · [查看测试范围和实画方法](skills/virtuoso-layout/references/regression.md) · [五管 OTA 示例网表](skills/virtuoso-layout/assets/examples/ota5.cdl.example) · [完整计划](skills/virtuoso-layout/assets/examples/ota5.json.example)
+
+### 用测量窗口生成原生候选文本
+
+[原生候选离线演练](skills/virtuoso-layout/references/native-ir.md)用合成 footprint 走通五管 OTA 与匹配两管电流镜的规划、布线、SKILL 编译和模拟 OA 核对。支持逐层线宽、正交短连、镜像、体端隔离、孔阵列和环路电阻预估。
+
+五管 OTA 已通过独立站点适配器完成原生 PCell 实画、保存后回读、DRC、LVS 和 PEX。回读匹配，LVS 通过，金属密度仍有违规，载流与性能未验收。实测中减少通孔缩短了走线，也增大了部分串阻和输入电容差。仓库提供通用接口和[可执行的合成选型用例](tests/test_sd_generate.py)。在自己的工艺上实画 OTA 需另行接入 PCell 测量数据和站点构造器。
+
+### 从独立网表离线试排五管 OTA
+
+安装上面的依赖后，可在仓库根目录执行以下两条命令。更换输入时按[说明](skills/virtuoso-layout/references/layout-flow.md)指定实际模型极性和网名。不使用示例预算评价真实芯片。
+
+~~~sh
+python skills/virtuoso-layout/scripts/layout_flow.py build --cdl skills/virtuoso-layout/assets/examples/ota5.cdl.example --top OTA5 --rc skills/virtuoso-layout/assets/examples/early-rc.json.example --run run/ota01
+python skills/virtuoso-layout/scripts/layout_flow.py review --cdl skills/virtuoso-layout/assets/examples/ota5.cdl.example --top OTA5 --rc skills/virtuoso-layout/assets/examples/early-rc.json.example --run run/ota01
+~~~
+
+查看 run/ota01/summary.json 和各候选目录内的 preview.svg、estimate.json、changes.json 与 synthetic.gds。重新运行 build 请换新目录。合成导体可以回读检查，器件用占位框表示。当前原生可编辑入口仍限于下方的电流镜。
 
 ### 让 Agent 画第一张版图
 

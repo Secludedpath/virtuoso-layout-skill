@@ -318,6 +318,27 @@ def check(d, expected):
                 unbound_collect_limits=[n for n, c in expected["collect"].items() if c["limit_um"] is None])
 
 
+def check_distances(report, plan, raw):
+    """Attach geometry evidence without changing the canonical plan v1."""
+    import route_choice
+    data = loads(raw)
+    tested = route_choice.check(data)
+    report["distances"] = tested
+    tested["sha256"] = hashlib.sha256(raw).hexdigest()
+    for key, branch in data.get("branches", {}).items():
+        net = branch.get("net", key)
+        need(net in plan["nets"], "unknown branch net "+str(net))
+        if not set(branch["layers"]) <= set(plan["nets"][net]["layers"]):
+            tested["issues"].append([key, "UNPLANNED_LAYER"])
+        if not text(branch.get("selected")):
+            tested["issues"].append([key, "NO_SELECTION"])
+    for key, code in tested["issues"]:
+        stage = "G2" if code in ("TOO_TIGHT", "REPACK") else "G1"
+        report["gates"][stage] = False
+        report["issues"].append([stage, code, key])
+    report["first_blocked_gate"] = next((k for k, v in report["gates"].items() if not v), None)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("plan", nargs="?", type=Path)
@@ -327,9 +348,12 @@ def main(argv=None):
     ap.add_argument("--cdl", required=True, type=Path, help="independent schematic export")
     ap.add_argument("--top", required=True)
     ap.add_argument("--intent", type=Path, help="independent design intent JSON")
+    ap.add_argument("--distances", type=Path, help="check local channel and branch geometry")
     ap.add_argument("--out", type=Path, help="new output directory")
     a = ap.parse_args(argv)
     draft = a.init or a.migrate is not None
+    if draft and a.distances:
+        ap.error("--distances applies only when checking an existing plan")
     if draft == (a.plan is not None) or (draft and not a.out):
         ap.error("specify plan or use --init/--migrate with --out")
     try:
@@ -347,7 +371,11 @@ def main(argv=None):
             filename, rc = "draft.json", 0
         else:
             raw = a.plan.read_bytes()
-            result = check(loads(raw), expected)
+            plan = loads(raw)
+            result = check(plan, expected)
+            result["distances"] = None
+            if a.distances:
+                check_distances(result, plan, a.distances.read_bytes())
             result["input_sha256"] = hashlib.sha256(raw).hexdigest()
             filename, rc = "plan_gate.json", int(result["first_blocked_gate"] is not None)
         report = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)

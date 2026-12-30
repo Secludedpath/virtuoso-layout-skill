@@ -1,0 +1,131 @@
+{
+  "gaps": {
+    "input_load": {
+      "edges": [
+        [
+          0,
+          0,
+          100,
+          20
+        ],
+        [
+          0,
+          40,
+          100,
+          90
+        ]
+      ],
+      "axis": "y",
+      "grid": 1,
+      "pitch": 8,
+      "floor": 12,
+      "sections": {
+        "line": {
+          "widths": [
+            4,
+            4
+          ],
+          "spaces": [
+            3,
+            3,
+            3
+          ]
+        },
+        "via": {
+          "widths": [
+            6,
+            4
+          ],
+          "spaces": [
+            3,
+            3,
+            3
+          ]
+        }
+      }
+    }
+  },
+  "branches": {
+    "DRIVE": {
+      "start": [
+        0,
+        0,
+        "M2"
+      ],
+      "end": [
+        100,
+        0,
+        "M2"
+      ],
+      "pitch": 8,
+      "layers": [
+        "M1",
+        "M2"
+      ],
+      "width": 4,
+      "space": 3,
+      "via_pad": 6,
+      "near": 6,
+      "max_parallel": 30,
+      "max_length": 180,
+      "max_vias": 2,
+      "blocked": [
+        [
+          40,
+          44,
+          60,
+          55
+        ]
+      ],
+      "neighbors": {
+        "bias": {
+          "box": [
+            48,
+            -24,
+            52,
+            24
+          ],
+          "layer": "M1",
+          "allow_cross": true
+        }
+      },
+      "paths": {
+        "side": [
+          [
+            0,
+            0,
+            "M2"
+          ],
+          [
+            0,
+            32,
+            "M2"
+          ],
+          [
+            100,
+            32,
+            "M2"
+          ],
+          [
+            100,
+            0,
+            "M2"
+          ]
+        ],
+        "short": [
+          [
+            0,
+            0,
+            "M2"
+          ],
+          [
+            100,
+            0,
+            "M2"
+          ]
+        ]
+      },
+      "selected": "short"
+    }
+  }
+}

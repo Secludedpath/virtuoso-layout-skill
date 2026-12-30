@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "tech": "demoTech",
+  "library": "demoCandidate",
+  "view": "layout",
+  "layers": {
+    "M1": ["metalOne", "drawing"],
+    "M2": ["metalTwo", "drawing"]
+  },
+  "pin_purpose": "pin",
+  "label_purpose": "label",
+  "vias": {
+    "M1:M2": "viaOneTwo"
+  },
+  "devices": {
+    "N": {
+      "lib": "demoTech",
+      "cell": "nDevice",
+      "view": "layout",
+      "cdf": {
+        "w": ["w", "string"],
+        "l": ["l", "string"],
+        "nf": ["nf", "int"],
+        "m": ["m", "int"]
+      },
+      "allowed_orients": ["R0", "MY"]
+    },
+    "P": {
+      "lib": "demoTech",
+      "cell": "pDevice",
+      "view": "layout",
+      "cdf": {
+        "w": ["w", "string"],
+        "l": ["l", "string"],
+        "nf": ["nf", "int"],
+        "m": ["m", "int"]
+      },
+      "allowed_orients": ["R0", "MY"]
+    }
+  },
+  "probe_layers": {
+    "implant": ["pImplant", "nImplant"],
+    "core": ["active", "poly"],
+    "well": {
+      "N": "pwell",
+      "P": "nwell"
+    }
+  }
+}

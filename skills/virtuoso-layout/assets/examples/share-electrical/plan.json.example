@@ -1,0 +1,4 @@
+{
+  "devices": {"A":{"units":8,"model":"CORE","pins":{"S":"TAIL","D":"OA","G":"IA","B":"LO"}},"B":{"units":8,"model":"CORE","pins":{"S":"TAIL","D":"OB","G":"IB","B":"LO"}}},
+  "match": {"pair":{"members":["A","B"],"rows":["AABBBBAABBAAAABB"]}}
+}
